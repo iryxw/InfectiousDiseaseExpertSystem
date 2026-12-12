@@ -1,0 +1,11 @@
+.ontology-form {display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-top:1.5rem}
+.ontology-form > div {flex:1;min-width:180px}
+.ontology-form label {display:block;margin-bottom:.4rem}
+.ontology-form input,.ontology-form select {width:100%}
+.ontology-list {display:grid;gap:.7rem}
+.ontology-entity summary {cursor:pointer;overflow-wrap:anywhere;line-height:1.8}
+.ontology-entity summary code {margin-left:.5rem;font-size:.85em;color:#52647c}
+.ontology-iri,.ontology-entity dd,.ontology-entity p {overflow-wrap:anywhere}
+.ontology-entity dt {font-weight:600;margin-top:.7rem}
+.ontology-entity dd {margin-left:0}
+.ontology-evidence pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:1rem;font-size:.8rem}

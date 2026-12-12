@@ -1,0 +1,12 @@
+flowchart TD
+  I["DiagnosisInput structural validation"] --> P["Attempt Prolog; capture result or failure"]
+  P --> M["Attempt ML independently of Prolog success"]
+  M --> C["Project representable fields; retain losses"]
+  C --> V["Validate ML class and engine status"]
+  V --> Q{"Both mechanisms comparable?"}
+  Q -->|no| PART["Separate partial results; not_comparable"]
+  Q -->|yes| MATCH["Compare with Prolog-supported candidates and leaders"]
+  MATCH --> A["agreement / overlap / disagreement"]
+  A --> FINAL["Primary ranking and safety remain Prolog"]
+  PART --> FINAL
+  FINAL --> WARN["No blended score; weak synthetic ML disclosed"]

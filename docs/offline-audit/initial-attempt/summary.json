@@ -1,0 +1,30 @@
+{
+  "steps": {
+    "components": {
+      "exit_code": 1,
+      "log": "components.log"
+    },
+    "pytest": {
+      "exit_code": 0,
+      "log": "pytest.log"
+    },
+    "browser": {
+      "exit_code": 1,
+      "log": "browser.log"
+    },
+    "plunit": {
+      "exit_code": 0,
+      "log": "plunit.log"
+    }
+  },
+  "protected_before": {
+    "AGENTS.md": "e9d98ce6e9721d80ac1bb3c00221a40d4bcc5d6e233aaf5c27ffa23b9777daf9",
+    "Kursovoy_otchet.docx": "db1cb47f8386ff3ed3aec2619fb47b4e94cc63b8954f403ff6abbca316ae9bb8"
+  },
+  "protected_after": {
+    "AGENTS.md": "e9d98ce6e9721d80ac1bb3c00221a40d4bcc5d6e233aaf5c27ffa23b9777daf9",
+    "Kursovoy_otchet.docx": "db1cb47f8386ff3ed3aec2619fb47b4e94cc63b8954f403ff6abbca316ae9bb8"
+  },
+  "protected_unchanged": true,
+  "scope": "Process-local Python audit hook and isolated Chromium route/proxy/DNS restrictions; OS adapter/firewall unchanged"
+}

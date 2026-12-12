@@ -1,0 +1,172 @@
+{
+  "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "Flask": "3.1.3",
+    "Werkzeug": "3.1.9",
+    "pyswip": "0.3.3",
+    "owlready2": "0.51",
+    "networkx": "3.7",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0",
+    "playwright": "1.65.3"
+  },
+  "network_negative_controls_blocked": [
+    "external_tcp",
+    "external_dns"
+  ],
+  "knowledge_sha256": "741183710af99406afc7f947d80c185953e5b75b16faab8d5ca4ed903ab2c370",
+  "lock_differences": [],
+  "prolog_statistics": {
+    "assertions": 207,
+    "diseases": 15,
+    "sources": 48,
+    "symptom_links": 102,
+    "symptoms": 40,
+    "tests": 15
+  },
+  "semantic_network": {
+    "nodes": 114,
+    "edges": 194,
+    "node_types": {
+      "patient": 0,
+      "symptom": 40,
+      "disease": 15,
+      "disease_group": 5,
+      "pathogen": 14,
+      "lab_test": 15,
+      "chronic_condition": 10,
+      "treatment": 10,
+      "contraindication": 5
+    },
+    "relation_types": {
+      "has_symptom": 102,
+      "caused_by": 15,
+      "member_of": 16,
+      "investigated_by": 23,
+      "chronic_risk": 10,
+      "treatment_reference": 16,
+      "has_contraindication": 5,
+      "subtype_of": 7,
+      "observed_symptom": 0,
+      "patient_condition": 0,
+      "has_lab_result": 0
+    },
+    "components": 4
+  },
+  "ontology_reasoners": [
+    {
+      "java": "java",
+      "version": "java version \"1.8.0_503\"\nJava(TM) SE Runtime Environment (build 1.8.0_503-b01)\nJava HotSpot(TM) 64-Bit Server VM (build 25.503-b01, mixed mode)",
+      "reasoner": "HermiT bundled with Owlready2",
+      "result": {
+        "consistent": true,
+        "unsatisfiable_classes": []
+      },
+      "elapsed_ms": 2102.590800001053,
+      "ontology": {
+        "classes": 14,
+        "object_properties": 22,
+        "data_properties": 8,
+        "individuals": 119,
+        "individual_types": {
+          "Disease": 15,
+          "Symptom": 40,
+          "Pathogen": 14,
+          "DiseaseGroup": 5,
+          "LaboratoryTest": 15,
+          "ChronicCondition": 10,
+          "Treatment": 10,
+          "DiseaseStage": 5,
+          "Contraindication": 5
+        },
+        "knowledge_sha256": [
+          "741183710af99406afc7f947d80c185953e5b75b16faab8d5ca4ed903ab2c370"
+        ]
+      },
+      "external_imports": 0
+    },
+    {
+      "java": "C:\\Users\\Пользователь\\AppData\\Local\\Programs\\Protege-5.6.9\\jre\\bin\\java.exe",
+      "version": "openjdk version \"11.0.25\" 2024-10-15\nOpenJDK Runtime Environment Temurin-11.0.25+9 (build 11.0.25+9)\nOpenJDK 64-Bit Server VM Temurin-11.0.25+9 (build 11.0.25+9, mixed mode)",
+      "reasoner": "HermiT bundled with Owlready2",
+      "result": {
+        "consistent": true,
+        "unsatisfiable_classes": []
+      },
+      "elapsed_ms": 2318.9910000073723,
+      "ontology": {
+        "classes": 14,
+        "object_properties": 22,
+        "data_properties": 8,
+        "individuals": 119,
+        "individual_types": {
+          "Disease": 15,
+          "Symptom": 40,
+          "Pathogen": 14,
+          "DiseaseGroup": 5,
+          "LaboratoryTest": 15,
+          "ChronicCondition": 10,
+          "Treatment": 10,
+          "DiseaseStage": 5,
+          "Contraindication": 5
+        },
+        "knowledge_sha256": [
+          "741183710af99406afc7f947d80c185953e5b75b16faab8d5ca4ed903ab2c370"
+        ]
+      },
+      "external_imports": 0
+    }
+  ],
+  "frozen_ml": {
+    "test_rows": 300,
+    "model": "random_forest",
+    "accuracy": 0.18333333333333332,
+    "f1_macro": 0.17627661955285656,
+    "metrics_reproduced": true,
+    "model_sha256": "bbbc920cf34c3f1bf95f15d5406d7e463ee0469469378106352b2e3b54c6cde0"
+  },
+  "existing_sqlite_readonly": [
+    {
+      "file": "instance/application.sqlite3",
+      "counts": {
+        "patients": 3,
+        "encounters": 1,
+        "diagnosis_results": 1
+      },
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_violations": 0,
+      "non_synthetic_flags": 0,
+      "invalid_synthetic_snapshot_flags": 0,
+      "file_unchanged": true
+    },
+    {
+      "file": "instance/ui-stage8.sqlite3",
+      "counts": {
+        "patients": 0,
+        "encounters": 0,
+        "diagnosis_results": 0
+      },
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_violations": 0,
+      "non_synthetic_flags": 0,
+      "invalid_synthetic_snapshot_flags": 0,
+      "file_unchanged": true
+    }
+  ],
+  "hybrid": {
+    "prolog_unchanged": true,
+    "safety_unchanged": true,
+    "comparison": "not_comparable"
+  },
+  "swipl": "SWI-Prolog version 11.0.2 for x64-win64",
+  "pip_check": {
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  }
+}

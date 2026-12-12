@@ -1,0 +1,30 @@
+{
+  "pytest": {
+    "exit_code": 0,
+    "command": [
+      "C:\\Языки инженерии знаний\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      ".tmp/pytest-stage11-recorded"
+    ],
+    "log": "pytest.log"
+  },
+  "plunit": {
+    "exit_code": 0,
+    "command": [
+      "swipl",
+      "-q",
+      "-s",
+      "tests/api_bridge.pl",
+      "-g",
+      "consult('tests/inference.pl'),consult('tests/knowledge_base.pl'),consult('tests/environment.pl'),run_tests",
+      "-t",
+      "halt"
+    ],
+    "log": "plunit.log"
+  }
+}

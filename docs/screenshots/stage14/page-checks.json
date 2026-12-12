@@ -1,0 +1,134 @@
+[
+  {
+    "page": "patients",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 202.97499999287538
+  },
+  {
+    "page": "diagnosis",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 188.25110000034329
+  },
+  {
+    "page": "history",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 215.57259999099188
+  },
+  {
+    "page": "diseases",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 168.11240000242833
+  },
+  {
+    "page": "disease-card",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 162.79000000213273
+  },
+  {
+    "page": "knowledge",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 211.1484999913955
+  },
+  {
+    "page": "network",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 418.54490000696387
+  },
+  {
+    "page": "ontology",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 194.4484999985434
+  },
+  {
+    "page": "ml",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 198.71270000294317
+  },
+  {
+    "page": "hybrid",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 503.9278999902308
+  },
+  {
+    "page": "evaluation",
+    "viewport": "desktop",
+    "status": 200,
+    "ready_ms": 123.19850000494625
+  },
+  {
+    "page": "patients",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 159.94810000120196
+  },
+  {
+    "page": "diagnosis",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 185.2533999917796
+  },
+  {
+    "page": "history",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 200.09980000031646
+  },
+  {
+    "page": "diseases",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 176.92660000466276
+  },
+  {
+    "page": "disease-card",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 166.75360000226647
+  },
+  {
+    "page": "knowledge",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 183.2944000052521
+  },
+  {
+    "page": "network",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 447.629300004337
+  },
+  {
+    "page": "ontology",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 216.62049999576993
+  },
+  {
+    "page": "ml",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 214.61470000213012
+  },
+  {
+    "page": "hybrid",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 486.22530000284314
+  },
+  {
+    "page": "evaluation",
+    "viewport": "mobile",
+    "status": 200,
+    "ready_ms": 147.65560001251288
+  }
+]

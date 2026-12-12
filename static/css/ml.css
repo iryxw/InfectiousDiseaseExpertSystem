@@ -1,0 +1,10 @@
+#ml-app {display:grid;gap:1.2rem}
+#ml-app,#ml-app > .panel {min-width:0}
+.ml-table {max-width:100%;overflow-x:auto;margin:1rem 0}
+.ml-table table {width:100%;border-collapse:collapse;font-size:.88rem}
+.ml-table th,.ml-table td {text-align:left;padding:.7rem;border-bottom:1px solid #dfe7ed;vertical-align:top}
+.ml-table caption {text-align:left;color:#53657c;margin-bottom:.6rem}
+.ml-chart {display:block;width:100%;height:auto;margin:1rem 0}
+#ml-app summary {cursor:pointer;font-weight:600}
+#ml-app p,#ml-app th {overflow-wrap:anywhere}
+@media(max-width:600px){.ml-table th,.ml-table td{padding:.5rem}.ml-table{font-size:.8rem}}

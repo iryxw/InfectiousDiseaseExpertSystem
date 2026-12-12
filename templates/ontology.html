@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Онтология{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/ontology.css') }}">{% endblock %}
+{% block content %}
+<div class="eyebrow">СТРУКТУРА ЗНАНИЙ · OWL</div>
+<h1>Онтология</h1>
+<p class="lead">Классы, свойства и экземпляры из базы знаний Prolog</p>
+<div id="ontology-app">
+{% if error %}<p role="alert">{{ error }}</p><a href="{{ url_for('pages.ontology') }}">Повторить</a>{% else %}
+<section class="panel">
+  <p>Классов: <strong>{{ stats.classes }}</strong> · Объектных свойств: <strong>{{ stats.object_properties }}</strong> · Свойств данных: <strong>{{ stats.data_properties }}</strong> · Экземпляров: <strong>{{ stats.individuals }}</strong></p>
+  <a href="{{ url_for('pages.ontology_download') }}">Скачать OWL для Protégé</a>
+  <form method="get" class="ontology-form">
+    <div><label for="ontology-kind">Тип сущности</label><select id="ontology-kind" name="kind">
+      {% for value, label in [('individual','Экземпляры'),('class','Классы'),('object_property','Объектные свойства'),('data_property','Свойства данных')] %}
+      <option value="{{ value }}" {% if kind == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></div>
+    <div><label for="ontology-query">Название или стабильный ID</label><input id="ontology-query" name="q" value="{{ query }}" maxlength="200" placeholder="Грипп, Disease, hasSymptom…"></div>
+    <button type="submit">Найти</button>
+  </form>
+</section>
+<p role="status">Найдено: {{ entities|length }}</p>
+<p class="muted">Иерархия: Thing → Entity → классы предметной области. Сущности одного уровня попарно несовместимы. Источники и контекст медицинских связей сохранены в аннотациях аксиом evidence.</p>
+<div class="ontology-list">
+{% for entity in entities %}
+<details class="panel ontology-entity"><summary><strong>{{ entity.label }}</strong> <code>{{ entity.id }}</code></summary>
+<p class="ontology-iri">{{ entity.iri }}</p>
+{% if entity.classes is defined %}<p>Классы: {{ entity.classes|join(', ') }}</p>{% endif %}
+{% if entity.parents_and_restrictions is defined %}<p>Родители и ограничения: {{ entity.parents_and_restrictions|join('; ') }}</p><p>Несовместимые классы: {{ entity.disjoint_with|join(', ') }}</p>{% endif %}
+{% if entity.domain is defined %}<p>Domain: {{ entity.domain|join('; ') }}</p><p>Range: {{ entity.range|join('; ') }}</p>{% if entity.inverse is defined %}<p>Обратное свойство: {{ entity.inverse }}</p>{% endif %}{% endif %}
+{% if entity.properties is defined %}<dl>{% for key, values in entity.properties|dictsort %}<dt>{{ key }}</dt><dd>{{ values|join('; ') }}</dd>{% endfor %}</dl>{% endif %}
+{% if entity.evidence %}<h2>Источники и контекст утверждений</h2>{% for item in entity.evidence %}<div class="ontology-evidence">{% for source in item.sources %}<p><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }}</a> · {{ source.id }} · {{ source.locator }}</p>{% endfor %}<details><summary>Контекст: {{ item.assertion_id or item.assertion or item.relation }}</summary><pre>{{ item|tojson(indent=2) }}</pre></details></div>{% endfor %}{% endif %}
+</details>
+{% else %}<p>Совпадений нет. Попробуйте другое название или ID.</p>{% endfor %}
+</div>{% endif %}</div>
+{% endblock %}

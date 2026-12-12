@@ -1,0 +1,18 @@
+flowchart TD
+  A["Validated ground case"] --> S["Safety and context; independent of score"]
+  A --> O["Merge explicit observations; retain conflicts"]
+  O --> P["Recursive symptom parents; visited set"]
+  P --> G["Evidence groups; suppress parent duplicates"]
+  G --> R["Symptom score and coverage; original ranking"]
+  A --> F["Forward: permitted production schemas"]
+  F --> C{"New conclusions?"}
+  C -->|yes| F
+  C -->|no| FP["Fixed point and proofs"]
+  A --> B["Backward: goal and conditions"]
+  B --> V{"Repeated goal in stack?"}
+  V -->|yes| CY["cycle, not a proof"]
+  V -->|no| BP["Recursive proof / not_proved"]
+  S --> REPORT["Educational report; no final diagnosis"]
+  R --> REPORT
+  FP --> REPORT
+  REPORT --> EX["Explanation projection; no new diagnosis"]

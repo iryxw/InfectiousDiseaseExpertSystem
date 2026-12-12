@@ -1,0 +1,20 @@
+flowchart LR
+  B["Chrome: HTML / CSS / JS"] --> F["Flask: web.py / api.py / network_api.py"]
+  F --> R["RecordService"]
+  R --> Q["Repository / SQLite"]
+  F --> D["DiagnosisService"]
+  R --> D
+  D --> P["PrologService / PySWIP queue"]
+  P --> K["SWI-Prolog: facts, frames, rules, inference"]
+  F --> E["ExplanationService"]
+  E --> P
+  F --> N["SemanticNetworkService / NetworkX"]
+  N --> P
+  K --> X["Explicit ontology/export.pl"]
+  X --> O["Local OWL / Owlready2"]
+  F --> O
+  O --> H["Explicit HermiT / Java"]
+  F --> HY["HybridDiagnosisService"]
+  HY --> D
+  HY --> M["MLService / trusted frozen model"]
+  F --> MR["Read-only ML report / plots"]

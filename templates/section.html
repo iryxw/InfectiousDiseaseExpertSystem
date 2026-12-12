@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ section[2] }}{% endblock %}
+{% block content %}
+<div class="eyebrow">РАЗДЕЛ {{ section[3] }} / {{ sections|length }}</div>
+<h1>{{ section[2] }}</h1>
+<p class="lead">{{ section[4] }}</p>
+<section class="empty-state" aria-labelledby="section-status">
+  <div class="state-symbol" aria-hidden="true">{{ section[3] }}</div>
+  <span class="status">В разработке</span>
+  <h2 id="section-status">Раздел подготовлен</h2>
+  <p>Самостоятельный раздел оценки эффективности ещё не реализован.</p>
+  <div class="divider"></div>
+  <p class="state-note">Результаты экспериментов доступны в <a href="{{ url_for('pages.ml') }}">разделе машинного обучения</a>. <a href="{{ url_for('pages.hybrid') }}">Гибридный вывод</a> показывает сопоставление механизмов.</p>
+</section>
+{% endblock %}

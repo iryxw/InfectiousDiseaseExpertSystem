@@ -1,0 +1,21 @@
+{
+  "loopback_resource_requests": 443,
+  "automatic_external_requests": [],
+  "deliberate_external_requests_blocked": [
+    {
+      "url": "http://198.51.100.1/offline-audit-probe",
+      "resource_type": "document"
+    }
+  ],
+  "chromium_arguments": [
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--disable-quic",
+    "--proxy-server=http://127.0.0.1:51727",
+    "--proxy-bypass-list=127.0.0.1;localhost;[::1]",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1, EXCLUDE [::1]"
+  ],
+  "fresh_browser_context": true
+}

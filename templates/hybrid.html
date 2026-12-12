@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Гибридный вывод{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/hybrid.css') }}">{% endblock %}
+{% block content %}
+<div class="eyebrow">НЕЗАВИСИМЫЕ МЕХАНИЗМЫ · СОПОСТАВЛЕНИЕ</div>
+<h1>Гибридный вывод</h1>
+<p class="lead">Prolog — основной вывод. ML — дополнительный статистический результат.</p>
+<section class="panel"><h2>Данные обследования</h2>
+<p>Используйте формат существующего API диагностики: observations, labs, conditions, context. Реальные медицинские и персональные данные вводить нельзя.</p>
+<form id="hybrid-form"><label for="hybrid-input">Данные обследования (JSON)</label><textarea id="hybrid-input" rows="9" maxlength="65536" spellcheck="false">{"observations": [{"symptom_id": "cough", "state": "present"}, {"symptom_id": "fever", "state": "present"}]}</textarea><button type="submit">Сопоставить Prolog и ML</button></form>
+<p id="hybrid-context" class="muted"></p></section>
+<div id="hybrid-error" role="alert" hidden></div>
+<div id="hybrid-app" aria-busy="false" aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/hybrid.js') }}" defer></script>{% endblock %}

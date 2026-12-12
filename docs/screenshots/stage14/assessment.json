@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "python_tests": 300,
+  "python_failures": 0,
+  "python_errors": 0,
+  "python_skipped": 0,
+  "prolog_tests": 127,
+  "total_unique_tests": 427,
+  "python_modules": {
+    "tests.test_api": 51,
+    "tests.test_app": 19,
+    "tests.test_environment": 7,
+    "tests.test_explanation": 27,
+    "tests.test_hybrid": 30,
+    "tests.test_knowledge_integration": 3,
+    "tests.test_ml": 33,
+    "tests.test_ontology": 16,
+    "tests.test_records": 56,
+    "tests.test_semantic_network": 27,
+    "tests.test_stage14": 28,
+    "tests.test_ui": 3
+  },
+  "final_python_log": "release/pytest.log",
+  "prolog_log": "final/plunit.log",
+  "components": "components.json",
+  "performance": "performance.json",
+  "browser": "verification.json",
+  "earlier_failed_component_log_preserved": "final/components.log",
+  "files_protected": true
+}

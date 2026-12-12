@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "tables": {
+    "diagnosis_results": {
+      "sql": "CREATE TABLE diagnosis_results (\n    encounter_id TEXT PRIMARY KEY NOT NULL REFERENCES encounters(id) ON DELETE CASCADE,\n    input_snapshot_json TEXT NOT NULL CHECK(json_valid(input_snapshot_json) AND json_type(input_snapshot_json)='object'),\n    result_json TEXT NOT NULL CHECK(json_valid(result_json) AND json_type(result_json)='object'),\n    algorithm_version TEXT NOT NULL,\n    knowledge_version TEXT NOT NULL,\n    knowledge_sha256 TEXT NOT NULL CHECK(length(knowledge_sha256)=64),\n    created_at TEXT NOT NULL\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "encounter_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "input_snapshot_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "result_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "algorithm_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "knowledge_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "knowledge_sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "encounters",
+          "encounter_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "encounters": {
+      "sql": "CREATE TABLE encounters (\n    id TEXT PRIMARY KEY NOT NULL,\n    patient_id TEXT REFERENCES patients(id) ON DELETE SET NULL,\n    status TEXT NOT NULL CHECK(status IN ('draft','completed')),\n    observed_at TEXT NOT NULL,\n    patient_snapshot_json TEXT NOT NULL CHECK(json_valid(patient_snapshot_json) AND json_type(patient_snapshot_json)='object'),\n    context_json TEXT NOT NULL CHECK(json_valid(context_json) AND json_type(context_json)='array'),\n    asked_json TEXT NOT NULL CHECK(json_valid(asked_json) AND json_type(asked_json)='array'),\n    revision INTEGER NOT NULL CHECK(revision>=1),\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL,\n    completed_at TEXT,\n    CHECK((status='draft' AND completed_at IS NULL) OR (status='completed' AND completed_at IS NOT NULL))\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "patient_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "observed_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "patient_snapshot_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "context_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "asked_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "revision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "completed_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "patients",
+          "patient_id",
+          "id",
+          "NO ACTION",
+          "SET NULL",
+          "NONE"
+        ]
+      ]
+    },
+    "lab_results": {
+      "sql": "CREATE TABLE lab_results (\n    encounter_id TEXT NOT NULL REFERENCES encounters(id) ON DELETE CASCADE,\n    position INTEGER NOT NULL CHECK(position>=0),\n    test_id TEXT NOT NULL,\n    analyte_id TEXT NOT NULL,\n    specimen TEXT NOT NULL,\n    workflow TEXT NOT NULL CHECK(workflow IN ('not_done','pending','completed','cancelled')),\n    value_json TEXT NOT NULL CHECK(json_valid(value_json)),\n    quality TEXT NOT NULL CHECK(quality IN ('valid','invalid','unknown')),\n    timing_json TEXT NOT NULL CHECK(json_valid(timing_json)),\n    CHECK(workflow='completed' OR json_type(value_json)='null'),\n    PRIMARY KEY(encounter_id,position)\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "encounter_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "position",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "test_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "analyte_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "specimen",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "workflow",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "value_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "quality",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "timing_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "encounters",
+          "encounter_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "patient_conditions": {
+      "sql": "CREATE TABLE patient_conditions (\n    patient_id TEXT NOT NULL REFERENCES patients(id) ON DELETE CASCADE,\n    condition_id TEXT NOT NULL,\n    state TEXT NOT NULL CHECK(state IN ('present','absent','unknown')),\n    PRIMARY KEY(patient_id,condition_id)\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "patient_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "condition_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "state",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "patients",
+          "patient_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "patients": {
+      "sql": "CREATE TABLE patients (\n    id TEXT PRIMARY KEY NOT NULL,\n    full_name TEXT NOT NULL CHECK(length(trim(full_name)) BETWEEN 1 AND 200),\n    age_months INTEGER CHECK(age_months IS NULL OR (typeof(age_months)='integer' AND age_months BETWEEN 0 AND 1800)),\n    sex TEXT NOT NULL CHECK(sex IN ('female','male','other','unknown')),\n    is_synthetic INTEGER NOT NULL CHECK(is_synthetic=1),\n    conditions_completeness TEXT NOT NULL CHECK(conditions_completeness IN ('not_collected','partial','explicitly_reviewed')),\n    revision INTEGER NOT NULL DEFAULT 1 CHECK(revision>=1),\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "full_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "age_months",
+          "type": "INTEGER",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "sex",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "is_synthetic",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "conditions_completeness",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "revision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "symptom_observations": {
+      "sql": "CREATE TABLE symptom_observations (\n    encounter_id TEXT NOT NULL REFERENCES encounters(id) ON DELETE CASCADE,\n    position INTEGER NOT NULL CHECK(position>=0),\n    symptom_id TEXT NOT NULL,\n    state TEXT NOT NULL CHECK(state IN ('present','absent','unknown')),\n    severity TEXT NOT NULL CHECK(severity IN ('mild','moderate','severe','unknown')),\n    duration_json TEXT NOT NULL CHECK(json_valid(duration_json) AND json_type(duration_json) IN ('null','integer','real','object')),\n    CHECK(state='present' OR severity='unknown'),\n    PRIMARY KEY(encounter_id,position)\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "encounter_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "position",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "symptom_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "state",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "severity",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "duration_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "encounters",
+          "encounter_id",
+          "id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "name": "completed_encounter_delete",
+      "sql": "CREATE TRIGGER completed_encounter_delete\nBEFORE DELETE ON encounters WHEN OLD.status='completed'\nBEGIN SELECT RAISE(ABORT,'completed encounter is immutable'); END"
+    },
+    {
+      "name": "completed_encounter_update",
+      "sql": "CREATE TRIGGER completed_encounter_update\nBEFORE UPDATE ON encounters WHEN OLD.status='completed' AND NOT (\n    NEW.patient_id IS NULL AND OLD.patient_id IS NOT NULL\n    AND NEW.id IS OLD.id AND NEW.status IS OLD.status AND NEW.observed_at IS OLD.observed_at\n    AND NEW.patient_snapshot_json IS OLD.patient_snapshot_json AND NEW.context_json IS OLD.context_json\n    AND NEW.asked_json IS OLD.asked_json AND NEW.revision IS OLD.revision\n    AND NEW.created_at IS OLD.created_at AND NEW.updated_at IS OLD.updated_at AND NEW.completed_at IS OLD.completed_at\n)\nBEGIN SELECT RAISE(ABORT,'completed encounter is immutable'); END"
+    },
+    {
+      "name": "completed_lab_delete",
+      "sql": "CREATE TRIGGER completed_lab_delete BEFORE DELETE ON lab_results\nWHEN (SELECT status FROM encounters WHERE id=OLD.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed lab is immutable'); END"
+    },
+    {
+      "name": "completed_lab_insert",
+      "sql": "CREATE TRIGGER completed_lab_insert BEFORE INSERT ON lab_results\nWHEN (SELECT status FROM encounters WHERE id=NEW.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed lab is immutable'); END"
+    },
+    {
+      "name": "completed_lab_update",
+      "sql": "CREATE TRIGGER completed_lab_update BEFORE UPDATE ON lab_results\nWHEN (SELECT status FROM encounters WHERE id=OLD.encounter_id)='completed'\nOR (SELECT status FROM encounters WHERE id=NEW.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed lab is immutable'); END"
+    },
+    {
+      "name": "completed_observation_delete",
+      "sql": "CREATE TRIGGER completed_observation_delete BEFORE DELETE ON symptom_observations\nWHEN (SELECT status FROM encounters WHERE id=OLD.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed observation is immutable'); END"
+    },
+    {
+      "name": "completed_observation_insert",
+      "sql": "CREATE TRIGGER completed_observation_insert BEFORE INSERT ON symptom_observations\nWHEN (SELECT status FROM encounters WHERE id=NEW.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed observation is immutable'); END"
+    },
+    {
+      "name": "completed_observation_update",
+      "sql": "CREATE TRIGGER completed_observation_update BEFORE UPDATE ON symptom_observations\nWHEN (SELECT status FROM encounters WHERE id=OLD.encounter_id)='completed'\nOR (SELECT status FROM encounters WHERE id=NEW.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed observation is immutable'); END"
+    },
+    {
+      "name": "completed_result_delete",
+      "sql": "CREATE TRIGGER completed_result_delete BEFORE DELETE ON diagnosis_results\nWHEN (SELECT status FROM encounters WHERE id=OLD.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed result is immutable'); END"
+    },
+    {
+      "name": "completed_result_insert",
+      "sql": "CREATE TRIGGER completed_result_insert BEFORE INSERT ON diagnosis_results\nWHEN (SELECT status FROM encounters WHERE id=NEW.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed result is immutable'); END"
+    },
+    {
+      "name": "completed_result_update",
+      "sql": "CREATE TRIGGER completed_result_update BEFORE UPDATE ON diagnosis_results\nWHEN (SELECT status FROM encounters WHERE id=OLD.encounter_id)='completed'\nOR (SELECT status FROM encounters WHERE id=NEW.encounter_id)='completed'\nBEGIN SELECT RAISE(ABORT,'completed result is immutable'); END"
+    },
+    {
+      "name": "completion_requires_result",
+      "sql": "CREATE TRIGGER completion_requires_result\nBEFORE UPDATE OF status ON encounters WHEN NEW.status='completed'\nAND NOT EXISTS(SELECT 1 FROM diagnosis_results WHERE encounter_id=OLD.id)\nBEGIN SELECT RAISE(ABORT,'completion requires result'); END"
+    },
+    {
+      "name": "encounter_must_start_draft",
+      "sql": "CREATE TRIGGER encounter_must_start_draft\nBEFORE INSERT ON encounters WHEN NEW.status!='draft'\nBEGIN SELECT RAISE(ABORT,'encounter must start draft'); END"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "encounters_patient_date",
+      "sql": "CREATE INDEX encounters_patient_date ON encounters(patient_id,observed_at DESC,id)"
+    }
+  ]
+}

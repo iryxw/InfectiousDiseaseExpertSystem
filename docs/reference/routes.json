@@ -1,0 +1,289 @@
+[
+  {
+    "path": "/",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.index"
+  },
+  {
+    "path": "/api/conditions",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.conditions"
+  },
+  {
+    "path": "/api/diagnose",
+    "methods": [
+      "POST"
+    ],
+    "endpoint": "api.diagnose"
+  },
+  {
+    "path": "/api/diseases",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.diseases"
+  },
+  {
+    "path": "/api/encounters",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.encounter_history"
+  },
+  {
+    "path": "/api/encounters/<encounter_id>",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.encounter_card"
+  },
+  {
+    "path": "/api/encounters/<encounter_id>",
+    "methods": [
+      "PATCH"
+    ],
+    "endpoint": "api.encounter_update"
+  },
+  {
+    "path": "/api/encounters/<encounter_id>/diagnose",
+    "methods": [
+      "POST"
+    ],
+    "endpoint": "api.encounter_diagnose"
+  },
+  {
+    "path": "/api/encounters/<encounter_id>/explanation",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.encounter_explanation"
+  },
+  {
+    "path": "/api/encounters/<encounter_id>/hybrid",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.encounter_hybrid"
+  },
+  {
+    "path": "/api/encounters/<encounter_id>/result",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.encounter_result"
+  },
+  {
+    "path": "/api/hybrid/diagnose",
+    "methods": [
+      "POST"
+    ],
+    "endpoint": "api.hybrid_diagnose"
+  },
+  {
+    "path": "/api/knowledge",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.knowledge"
+  },
+  {
+    "path": "/api/network",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.network_graph"
+  },
+  {
+    "path": "/api/network/neighbors",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.network_neighbors"
+  },
+  {
+    "path": "/api/network/nodes/<path:ident>",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.network_node"
+  },
+  {
+    "path": "/api/network/path",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.network_path"
+  },
+  {
+    "path": "/api/network/search",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.network_search"
+  },
+  {
+    "path": "/api/patients",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.patient_list"
+  },
+  {
+    "path": "/api/patients",
+    "methods": [
+      "POST"
+    ],
+    "endpoint": "api.patient_create"
+  },
+  {
+    "path": "/api/patients/<patient_id>",
+    "methods": [
+      "DELETE"
+    ],
+    "endpoint": "api.patient_delete"
+  },
+  {
+    "path": "/api/patients/<patient_id>",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.patient_card"
+  },
+  {
+    "path": "/api/patients/<patient_id>",
+    "methods": [
+      "PATCH"
+    ],
+    "endpoint": "api.patient_update"
+  },
+  {
+    "path": "/api/patients/<patient_id>/encounters",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.patient_history"
+  },
+  {
+    "path": "/api/patients/<patient_id>/encounters",
+    "methods": [
+      "POST"
+    ],
+    "endpoint": "api.encounter_create"
+  },
+  {
+    "path": "/api/questions",
+    "methods": [
+      "POST"
+    ],
+    "endpoint": "api.questions"
+  },
+  {
+    "path": "/api/reference",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.reference"
+  },
+  {
+    "path": "/api/symptoms",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.symptoms"
+  },
+  {
+    "path": "/api/tests",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "api.tests"
+  },
+  {
+    "path": "/diagnosis",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.diagnosis"
+  },
+  {
+    "path": "/diseases",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.diseases"
+  },
+  {
+    "path": "/evaluation",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.evaluation"
+  },
+  {
+    "path": "/history",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.history"
+  },
+  {
+    "path": "/hybrid",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.hybrid"
+  },
+  {
+    "path": "/knowledge",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.knowledge"
+  },
+  {
+    "path": "/ml",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.ml"
+  },
+  {
+    "path": "/network",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.network"
+  },
+  {
+    "path": "/ontology",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.ontology"
+  },
+  {
+    "path": "/ontology/download",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.ontology_download"
+  },
+  {
+    "path": "/patients",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "pages.patients"
+  },
+  {
+    "path": "/static/<path:filename>",
+    "methods": [
+      "GET"
+    ],
+    "endpoint": "static"
+  }
+]

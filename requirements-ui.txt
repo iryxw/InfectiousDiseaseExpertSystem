@@ -1,0 +1,3 @@
+# Optional browser acceptance test; the application does not depend on Playwright.
+-r requirements.txt
+playwright==1.65.3

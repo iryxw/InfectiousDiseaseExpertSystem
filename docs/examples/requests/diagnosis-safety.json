@@ -1,0 +1,16 @@
+{
+  "observations": [
+    {
+      "symptom_id": "dyspnea",
+      "state": "present",
+      "severity": "severe"
+    }
+  ],
+  "context": [
+    {
+      "kind": "history",
+      "id": "serious_beta_lactam_hypersensitivity",
+      "value": "present"
+    }
+  ]
+}

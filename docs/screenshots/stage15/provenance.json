@@ -1,0 +1,58 @@
+[
+  {
+    "file": "docs/screenshots/stage15/patients.png",
+    "source": "docs/screenshots/stage14/01-patients-desktop.png",
+    "sha256": "0c5ca62585226a8ecc6bba56aee82728e4a755dcf2f0d5ea026db868e7fe36c1",
+    "capture_stage": 14,
+    "purpose": "Unedited illustration for stage15 guides; not a new screenshot."
+  },
+  {
+    "file": "docs/screenshots/stage15/diagnosis.png",
+    "source": "docs/screenshots/stage14/02-diagnosis-desktop.png",
+    "sha256": "b13d6da9abc44d1c7b36675335a7c222caf86191df30751642f8e9b36175ab56",
+    "capture_stage": 14,
+    "purpose": "Unedited illustration for stage15 guides; not a new screenshot."
+  },
+  {
+    "file": "docs/screenshots/stage15/history.png",
+    "source": "docs/screenshots/stage14/03-history-desktop.png",
+    "sha256": "52bd64aa30b52d1c3c12fba8c75ca0d8c1f2987faf936896428d52b8155c9f18",
+    "capture_stage": 14,
+    "purpose": "Unedited illustration for stage15 guides; not a new screenshot."
+  },
+  {
+    "file": "docs/screenshots/stage15/network.png",
+    "source": "docs/screenshots/stage14/07-network-desktop.png",
+    "sha256": "20ebbeac268cae9c95c609b8a5f33c6238e2db74db368776f4b22adeb1c444f2",
+    "capture_stage": 14,
+    "purpose": "Unedited illustration for stage15 guides; not a new screenshot."
+  },
+  {
+    "file": "docs/screenshots/stage15/ontology.png",
+    "source": "docs/screenshots/stage14/08-ontology-desktop.png",
+    "sha256": "4f25187daac0b2f938f53ad81e909f783f89f528b66dddff31193509eba56f20",
+    "capture_stage": 14,
+    "purpose": "Unedited illustration for stage15 guides; not a new screenshot."
+  },
+  {
+    "file": "docs/screenshots/stage15/ml.png",
+    "source": "docs/screenshots/stage14/09-ml-desktop.png",
+    "sha256": "be100c9040364fa22e5c8ee9a1281874ff057d3075f42698140bfb5cf48290b0",
+    "capture_stage": 14,
+    "purpose": "Unedited illustration for stage15 guides; not a new screenshot."
+  },
+  {
+    "file": "docs/screenshots/stage15/hybrid.png",
+    "source": "docs/screenshots/stage14/10-hybrid-desktop.png",
+    "sha256": "d669b527a4312842c7b154fb11287759a4c6fa598409c2d1aeceef8bb753fb1c",
+    "capture_stage": 14,
+    "purpose": "Unedited illustration for stage15 guides; not a new screenshot."
+  },
+  {
+    "file": "docs/screenshots/stage15/evaluation.png",
+    "source": "docs/screenshots/stage14/11-evaluation-desktop.png",
+    "sha256": "c37dbb0a84639e2e30d63360ac91dcb7586b580ab572c965205853ccd41f6c0e",
+    "capture_stage": 14,
+    "purpose": "Unedited illustration for stage15 guides; not a new screenshot."
+  }
+]

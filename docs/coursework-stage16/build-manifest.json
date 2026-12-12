@@ -1,0 +1,177 @@
+{
+  "figures": [
+    {
+      "number": "1",
+      "title": "Архитектура локальной экспертной системы",
+      "source": "docs\\coursework-stage16\\figures\\architecture.png",
+      "sha256": "df75753c7c6c512a91d8b77f8ee562c3c001027de0ef5d63497d3a4910f9392d"
+    },
+    {
+      "number": "2",
+      "title": "ER-диаграмма SQLite с основными ключами и связями",
+      "source": "docs\\coursework-stage16\\figures\\er.png",
+      "sha256": "2a4d0dd0a0fd96f4ad84c384cc077433411e657cfa909dcd2744dc5c082f1da6"
+    },
+    {
+      "number": "3",
+      "title": "Сохранение снимка и завершение обследования",
+      "source": "docs\\coursework-stage16\\figures\\lifecycle.png",
+      "sha256": "cfc900e5b01a5682efc828a7c96da59ece7806cf67d49f0f3bc377f4a1d1ca8b"
+    },
+    {
+      "number": "4",
+      "title": "Подготовка оснований, прямой и обратный вывод",
+      "source": "docs\\coursework-stage16\\figures\\inference.png",
+      "sha256": "b052a727876d153e8493d932404d5b92af7ba1fbec3ce27da4fcd6a360ab30c9"
+    },
+    {
+      "number": "5",
+      "title": "Классы и избранные отношения OWL-проекции",
+      "source": "docs\\coursework-stage16\\figures\\ontology-schema.png",
+      "sha256": "077ba69131a8f62b9e1c0feb84e5289a804ed7bb3c73c4b73a4f6fea0f8f9ea5"
+    },
+    {
+      "number": "6",
+      "title": "Сопоставление Prolog и ML без объединения баллов",
+      "source": "docs\\coursework-stage16\\figures\\hybrid-schema.png",
+      "sha256": "6948d08ce9061ce488798909d12b62b60e294ee264c8710fdbed048ad06708c2"
+    },
+    {
+      "number": "7",
+      "title": "Просмотр семантической сети в приложении",
+      "source": "docs\\screenshots\\stage15\\network.png",
+      "sha256": "20ebbeac268cae9c95c609b8a5f33c6238e2db74db368776f4b22adeb1c444f2"
+    },
+    {
+      "number": "8",
+      "title": "Поиск и просмотр OWL-онтологии",
+      "source": "docs\\screenshots\\stage15\\ontology.png",
+      "sha256": "4f25187daac0b2f938f53ad81e909f783f89f528b66dddff31193509eba56f20"
+    },
+    {
+      "number": "9",
+      "title": "Страница синтетического ML-эксперимента",
+      "source": "docs\\screenshots\\stage15\\ml.png",
+      "sha256": "be100c9040364fa22e5c8ee9a1281874ff057d3075f42698140bfb5cf48290b0"
+    },
+    {
+      "number": "10",
+      "title": "Раздельные результаты механизмов в гибридном отчёте",
+      "source": "docs\\screenshots\\stage15\\hybrid.png",
+      "sha256": "d669b527a4312842c7b154fb11287759a4c6fa598409c2d1aeceef8bb753fb1c"
+    },
+    {
+      "number": "11",
+      "title": "Список синтетических пациентов",
+      "source": "docs\\screenshots\\stage15\\patients.png",
+      "sha256": "0c5ca62585226a8ecc6bba56aee82728e4a755dcf2f0d5ea026db868e7fe36c1"
+    },
+    {
+      "number": "12",
+      "title": "Форма обследования и ввода наблюдений",
+      "source": "docs\\screenshots\\stage15\\diagnosis.png",
+      "sha256": "b13d6da9abc44d1c7b36675335a7c222caf86191df30751642f8e9b36175ab56"
+    },
+    {
+      "number": "13",
+      "title": "История сохранённых обследований",
+      "source": "docs\\screenshots\\stage15\\history.png",
+      "sha256": "52bd64aa30b52d1c3c12fba8c75ca0d8c1f2987faf936896428d52b8155c9f18"
+    },
+    {
+      "number": "14",
+      "title": "Матрица ошибок Logistic Regression на синтетическом тесте",
+      "source": "static\\ml\\confusion-logistic_regression.png",
+      "sha256": "be8a1c878ec78538693af3fe10bcaab59a536aa35b3bbd9b791cb25833cc5c01"
+    },
+    {
+      "number": "15",
+      "title": "Матрица ошибок Random Forest на синтетическом тесте",
+      "source": "static\\ml\\confusion-random_forest.png",
+      "sha256": "bb76cbf2c38c0f240e08ef5807eb6e1be1d29f7e1063ca14ee422f20136d879d"
+    },
+    {
+      "number": "Б.1",
+      "title": "Сохранённый результат обследования, снимок этапа 8",
+      "source": "docs\\screenshots\\05-saved-result.png",
+      "sha256": "2d1c81f90ac1b65830309f54c694460b70dc69a10c06d9216b8ac06328c42d61"
+    },
+    {
+      "number": "Б.2",
+      "title": "Справочник заболеваний, снимок этапа 8",
+      "source": "docs\\screenshots\\08-diseases.png",
+      "sha256": "3f2fd0c85c0c34e511da483b496e97b2d4b640e57f560341e9cf600f8345e404"
+    },
+    {
+      "number": "Б.3",
+      "title": "Незавершённый раздел evaluation, снимок этапа 14",
+      "source": "docs\\screenshots\\stage15\\evaluation.png",
+      "sha256": "c37dbb0a84639e2e30d63360ac91dcb7586b580ab572c965205853ccd41f6c0e"
+    }
+  ],
+  "tables": [
+    {
+      "number": "1",
+      "title": "Основные сущности предметной области",
+      "rows": 7
+    },
+    {
+      "number": "2",
+      "title": "Распределение задач между моделями знаний",
+      "rows": 6
+    },
+    {
+      "number": "3",
+      "title": "Зафиксированный объём базы знаний",
+      "rows": 8
+    },
+    {
+      "number": "4",
+      "title": "Распределение 300 Python-тестов этапа 14",
+      "rows": 9
+    },
+    {
+      "number": "5",
+      "title": "Распределение 127 PL-Unit-тестов этапа 14",
+      "rows": 5
+    },
+    {
+      "number": "6",
+      "title": "Проверенные свойства компонентов",
+      "rows": 8
+    },
+    {
+      "number": "7",
+      "title": "Качество на фиксированном синтетическом тесте из 300 случаев",
+      "rows": 4
+    },
+    {
+      "number": "8",
+      "title": "Сохранённые измерения производительности этапа 14",
+      "rows": 8
+    },
+    {
+      "number": "9",
+      "title": "Оценка выполнения доступных требований варианта 1",
+      "rows": 10
+    },
+    {
+      "number": "А.1",
+      "title": "Выбранные маршруты приложения",
+      "rows": 9
+    },
+    {
+      "number": "Б.1",
+      "title": "Соответствие source ID библиографическим записям",
+      "rows": 24
+    },
+    {
+      "number": "В.1",
+      "title": "Материалы для проверки утверждений записки",
+      "rows": 11
+    }
+  ],
+  "medical_sources": 48,
+  "manuscript_words": 6888,
+  "protected_hashes": "baseline.json"
+}

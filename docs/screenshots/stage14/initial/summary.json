@@ -1,0 +1,68 @@
+{
+  "steps": {
+    "pytest": {
+      "exit_code": 0,
+      "log": "pytest.log",
+      "command": [
+        "C:\\Языки инженерии знаний\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".tmp/pytest-stage14-initial",
+        "--junitxml",
+        "C:\\Языки инженерии знаний\\docs\\screenshots\\stage14\\initial\\pytest.xml"
+      ]
+    },
+    "plunit": {
+      "exit_code": 0,
+      "log": "plunit.log",
+      "command": [
+        "swipl",
+        "-q",
+        "-s",
+        "tests/api_bridge.pl",
+        "-g",
+        "consult('tests/inference.pl'),consult('tests/knowledge_base.pl'),consult('tests/environment.pl'),run_tests",
+        "-t",
+        "halt"
+      ]
+    }
+  },
+  "protected_before": {
+    "AGENTS.md": "e9d98ce6e9721d80ac1bb3c00221a40d4bcc5d6e233aaf5c27ffa23b9777daf9",
+    "Kursovoy_otchet.docx": "db1cb47f8386ff3ed3aec2619fb47b4e94cc63b8954f403ff6abbca316ae9bb8",
+    "knowledge/api_bridge.pl": "84e52afbfdf2ad59112f8d1fc991770f299426c536de960e59941279b46b071f",
+    "knowledge/facts.pl": "657bcaab65523242ef3dba58523a1ef261b6319c2244a8bb08d4bd3f531ce8f6",
+    "knowledge/frames.pl": "08d27d876cff660bb2700dd98e1d5db67270992aff4c812fd3f3cbff00ca0b9b",
+    "knowledge/inference.pl": "c672cef2cab37ee8a7cdb889aa787a46ff0e2bde7a3dfe4d2f759c4d33561b0c",
+    "knowledge/inference_context.pl": "6bf7b1c3765fea42b2e6b3dec73c6ec70e6ba8d8f4a19deb471cf13f117e8b18",
+    "knowledge/rules.pl": "03d9c2d2fb579bf61d8ddc21ca08d683a3039f72f071ce926ff8d4d053c85f47",
+    "knowledge/semantic_network.pl": "09ccfcdeadb9f3cb681c752c54f35b6b5a59c799c30c8be36281339ece6ce262",
+    "data/ml/artifacts/logistic_regression/model.joblib": "1b35ac3c93f28ebbd2c22b55763d3b10ef40c97906c7f82ff468da08f746ddd0",
+    "data/ml/artifacts/model.joblib": "bbbc920cf34c3f1bf95f15d5406d7e463ee0469469378106352b2e3b54c6cde0",
+    "data/ml/artifacts/random_forest/model.joblib": "bbbc920cf34c3f1bf95f15d5406d7e463ee0469469378106352b2e3b54c6cde0",
+    "data/ml/synthetic-cases.jsonl": "049bab771e4465a4db5bac7115f6e49b490e662584008bdc6ce3e95c929b73bc",
+    "ontology/infectious-diseases.owl": "aa51ccc58ca24f8a50e4c286a3b7c5374da53a2b1a624a9bb630f648d3b9f7a2"
+  },
+  "protected_after": {
+    "AGENTS.md": "e9d98ce6e9721d80ac1bb3c00221a40d4bcc5d6e233aaf5c27ffa23b9777daf9",
+    "Kursovoy_otchet.docx": "db1cb47f8386ff3ed3aec2619fb47b4e94cc63b8954f403ff6abbca316ae9bb8",
+    "knowledge/api_bridge.pl": "84e52afbfdf2ad59112f8d1fc991770f299426c536de960e59941279b46b071f",
+    "knowledge/facts.pl": "657bcaab65523242ef3dba58523a1ef261b6319c2244a8bb08d4bd3f531ce8f6",
+    "knowledge/frames.pl": "08d27d876cff660bb2700dd98e1d5db67270992aff4c812fd3f3cbff00ca0b9b",
+    "knowledge/inference.pl": "c672cef2cab37ee8a7cdb889aa787a46ff0e2bde7a3dfe4d2f759c4d33561b0c",
+    "knowledge/inference_context.pl": "6bf7b1c3765fea42b2e6b3dec73c6ec70e6ba8d8f4a19deb471cf13f117e8b18",
+    "knowledge/rules.pl": "03d9c2d2fb579bf61d8ddc21ca08d683a3039f72f071ce926ff8d4d053c85f47",
+    "knowledge/semantic_network.pl": "09ccfcdeadb9f3cb681c752c54f35b6b5a59c799c30c8be36281339ece6ce262",
+    "data/ml/artifacts/logistic_regression/model.joblib": "1b35ac3c93f28ebbd2c22b55763d3b10ef40c97906c7f82ff468da08f746ddd0",
+    "data/ml/artifacts/model.joblib": "bbbc920cf34c3f1bf95f15d5406d7e463ee0469469378106352b2e3b54c6cde0",
+    "data/ml/artifacts/random_forest/model.joblib": "bbbc920cf34c3f1bf95f15d5406d7e463ee0469469378106352b2e3b54c6cde0",
+    "data/ml/synthetic-cases.jsonl": "049bab771e4465a4db5bac7115f6e49b490e662584008bdc6ce3e95c929b73bc",
+    "ontology/infectious-diseases.owl": "aa51ccc58ca24f8a50e4c286a3b7c5374da53a2b1a624a9bb630f648d3b9f7a2"
+  },
+  "protected_unchanged": true,
+  "scope": "Inherited Python audit hook (including Python children); local resources. Not an OS firewall."
+}

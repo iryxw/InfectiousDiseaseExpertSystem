@@ -1,0 +1,2993 @@
+{
+  "dataset_id": "stage12-synthetic-v1",
+  "schema_version": 1,
+  "is_synthetic": true,
+  "seed": 1201,
+  "rows": 1500,
+  "classes": 15,
+  "knowledge_sha256": "741183710af99406afc7f947d80c185953e5b75b16faab8d5ca4ed903ab2c370",
+  "dataset_sha256": "049bab771e4465a4db5bac7115f6e49b490e662584008bdc6ce3e95c929b73bc",
+  "catalog_sha256": "bb014a22222312ad5a40764d36c1f0947a605502b17f01f2eb93b2b45b1ada83",
+  "assumptions": {
+    "families_per_class": 20,
+    "variants_per_family": 5,
+    "profile_presence": 0.65,
+    "background_presence": 0.18,
+    "mixed_family_fraction": 0.25,
+    "variant_flip": 0.15,
+    "symptom_unknown": 0.3,
+    "severity_unknown": 0.2,
+    "duration_unknown": 0.25,
+    "duration_log_hours_mean": 4.0,
+    "duration_log_hours_sd": 0.8,
+    "lab_unknown": 0.75,
+    "lab_relevant_positive": 0.6,
+    "lab_other_positive": 0.12,
+    "condition_unknown": 0.25,
+    "condition_presence": 0.15
+  },
+  "source_assertions": [
+    {
+      "assertion_id": "sym_influenza_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_fever",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_influenza_chills",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_chills",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "chills",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_influenza_fatigue",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_fatigue",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fatigue",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_influenza_headache",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_headache",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "headache",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_influenza_myalgia",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_myalgia",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "myalgia",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_influenza_cough",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_cough",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "cough",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_influenza_dry_cough",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_dry_cough",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "dry_cough",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_influenza_sore_throat",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_sore_throat",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "sore_throat",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_influenza_rhinorrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_influenza_rhinorrhea",
+      "relation": "has_symptom",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s01",
+          "locator": "Uncomplicated influenza",
+          "title": "Clinical Signs and Symptoms of Influenza",
+          "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rhinorrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_fever",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_chills",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_chills",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "chills",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_fatigue",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_fatigue",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fatigue",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_headache",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_headache",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "headache",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_myalgia",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_myalgia",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "myalgia",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_cough",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_cough",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "cough",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_sore_throat",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_sore_throat",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "sore_throat",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_rhinorrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_rhinorrhea",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rhinorrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_nasal_congestion",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_nasal_congestion",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "nasal_congestion",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_smell_loss",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_smell_loss",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "smell_loss",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_taste_loss",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_taste_loss",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "taste_loss",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_dyspnea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_dyspnea",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "dyspnea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_nausea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_nausea",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "nausea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_vomiting",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_vomiting",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vomiting",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_covid19_diarrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_covid19_diarrhea",
+      "relation": "has_symptom",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s03",
+          "locator": "Signs and Symptoms",
+          "title": "Symptoms of COVID-19",
+          "url": "https://www.cdc.gov/covid/signs-symptoms/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "diarrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_pertussis_cough",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_pertussis_cough",
+      "relation": "has_symptom",
+      "source_id": "pertussis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s05",
+          "locator": "Clinical stages / paroxysmal",
+          "title": "Clinical Features of Pertussis",
+          "url": "https://www.cdc.gov/pertussis/hcp/clinical-signs/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "cough",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_pertussis_paroxysmal_cough",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 3,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_pertussis_paroxysmal_cough",
+      "relation": "has_symptom",
+      "source_id": "pertussis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s05",
+          "locator": "Clinical stages / paroxysmal",
+          "title": "Clinical Features of Pertussis",
+          "url": "https://www.cdc.gov/pertussis/hcp/clinical-signs/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "paroxysmal_cough",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_pertussis_inspiratory_whoop",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 3,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_pertussis_inspiratory_whoop",
+      "relation": "has_symptom",
+      "source_id": "pertussis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s05",
+          "locator": "Clinical stages / paroxysmal",
+          "title": "Clinical Features of Pertussis",
+          "url": "https://www.cdc.gov/pertussis/hcp/clinical-signs/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "inspiratory_whoop",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_pertussis_posttussive_vomiting",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_pertussis_posttussive_vomiting",
+      "relation": "has_symptom",
+      "source_id": "pertussis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s05",
+          "locator": "Clinical stages / paroxysmal",
+          "title": "Clinical Features of Pertussis",
+          "url": "https://www.cdc.gov/pertussis/hcp/clinical-signs/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "posttussive_vomiting",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_pertussis_rhinorrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_pertussis_rhinorrhea",
+      "relation": "has_symptom",
+      "source_id": "pertussis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s05",
+          "locator": "Clinical stages / paroxysmal",
+          "title": "Clinical Features of Pertussis",
+          "url": "https://www.cdc.gov/pertussis/hcp/clinical-signs/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rhinorrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_measles_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_measles_fever",
+      "relation": "has_symptom",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s08",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Measles",
+          "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_measles_fatigue",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_measles_fatigue",
+      "relation": "has_symptom",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s08",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Measles",
+          "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fatigue",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_measles_cough",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_measles_cough",
+      "relation": "has_symptom",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s08",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Measles",
+          "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "cough",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_measles_rhinorrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_measles_rhinorrhea",
+      "relation": "has_symptom",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s08",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Measles",
+          "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rhinorrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_measles_conjunctivitis",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_measles_conjunctivitis",
+      "relation": "has_symptom",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s08",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Measles",
+          "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "conjunctivitis",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_measles_koplik_spots",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 3,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_measles_koplik_spots",
+      "relation": "has_symptom",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s08",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Measles",
+          "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "koplik_spots",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_measles_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_measles_rash",
+      "relation": "has_symptom",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s08",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Measles",
+          "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_measles_maculopapular_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_measles_maculopapular_rash",
+      "relation": "has_symptom",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s08",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Measles",
+          "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "maculopapular_rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_rubella_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_rubella_fever",
+      "relation": "has_symptom",
+      "source_id": "rubella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s10",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Rubella",
+          "url": "https://www.cdc.gov/rubella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_rubella_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_rubella_rash",
+      "relation": "has_symptom",
+      "source_id": "rubella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s10",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Rubella",
+          "url": "https://www.cdc.gov/rubella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_rubella_maculopapular_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_rubella_maculopapular_rash",
+      "relation": "has_symptom",
+      "source_id": "rubella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s10",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Rubella",
+          "url": "https://www.cdc.gov/rubella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "maculopapular_rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_rubella_postauricular_lymphadenopathy",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 3,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_rubella_postauricular_lymphadenopathy",
+      "relation": "has_symptom",
+      "source_id": "rubella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s10",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Rubella",
+          "url": "https://www.cdc.gov/rubella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "postauricular_lymphadenopathy",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_varicella_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_varicella_rash",
+      "relation": "has_symptom",
+      "source_id": "varicella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s13",
+          "locator": "Signs and symptoms",
+          "title": "Chickenpox Symptoms and Complications",
+          "url": "https://www.cdc.gov/chickenpox/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_varicella_vesicular_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 3,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_varicella_vesicular_rash",
+      "relation": "has_symptom",
+      "source_id": "varicella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s13",
+          "locator": "Signs and symptoms",
+          "title": "Chickenpox Symptoms and Complications",
+          "url": "https://www.cdc.gov/chickenpox/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vesicular_rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_varicella_itching",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_varicella_itching",
+      "relation": "has_symptom",
+      "source_id": "varicella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s13",
+          "locator": "Signs and symptoms",
+          "title": "Chickenpox Symptoms and Complications",
+          "url": "https://www.cdc.gov/chickenpox/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "itching",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_scarlet_fever_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_scarlet_fever_rash",
+      "relation": "has_symptom",
+      "source_id": "scarlet_fever",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s15",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Scarlet Fever",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/scarlet-fever.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_scarlet_fever_sandpaper_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 3,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_scarlet_fever_sandpaper_rash",
+      "relation": "has_symptom",
+      "source_id": "scarlet_fever",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s15",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Scarlet Fever",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/scarlet-fever.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "sandpaper_rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_scarlet_fever_strawberry_tongue",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_scarlet_fever_strawberry_tongue",
+      "relation": "has_symptom",
+      "source_id": "scarlet_fever",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s15",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Scarlet Fever",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/scarlet-fever.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "strawberry_tongue",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_gas_pharyngitis_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_gas_pharyngitis_fever",
+      "relation": "has_symptom",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_gas_pharyngitis_sore_throat",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_gas_pharyngitis_sore_throat",
+      "relation": "has_symptom",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "sore_throat",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_gas_pharyngitis_cervical_lymphadenopathy",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_gas_pharyngitis_cervical_lymphadenopathy",
+      "relation": "has_symptom",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "cervical_lymphadenopathy",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_gas_pharyngitis_headache",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_gas_pharyngitis_headache",
+      "relation": "has_symptom",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "headache",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_gas_pharyngitis_abdominal_pain",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_gas_pharyngitis_abdominal_pain",
+      "relation": "has_symptom",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "abdominal_pain",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_gas_pharyngitis_nausea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_gas_pharyngitis_nausea",
+      "relation": "has_symptom",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "nausea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_gas_pharyngitis_vomiting",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_gas_pharyngitis_vomiting",
+      "relation": "has_symptom",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Clinical features",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vomiting",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_fatigue",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_fatigue",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fatigue",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_fever",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_sore_throat",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_sore_throat",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "sore_throat",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_headache",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_headache",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "headache",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_myalgia",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_myalgia",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "myalgia",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_cervical_lymphadenopathy",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_cervical_lymphadenopathy",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "cervical_lymphadenopathy",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_splenomegaly",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_splenomegaly",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "splenomegaly",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_hepatomegaly",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_hepatomegaly",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "hepatomegaly",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_ebv_mononucleosis_rash",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_ebv_mononucleosis_rash",
+      "relation": "has_symptom",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s17",
+          "locator": "Signs and symptoms",
+          "title": "About Infectious Mononucleosis",
+          "url": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rash",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_norovirus_gastroenteritis_vomiting",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_norovirus_gastroenteritis_vomiting",
+      "relation": "has_symptom",
+      "source_id": "norovirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s19",
+          "locator": "Clinical presentation",
+          "title": "Norovirus",
+          "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/norovirus.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vomiting",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_norovirus_gastroenteritis_diarrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_norovirus_gastroenteritis_diarrhea",
+      "relation": "has_symptom",
+      "source_id": "norovirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s19",
+          "locator": "Clinical presentation",
+          "title": "Norovirus",
+          "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/norovirus.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "diarrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_norovirus_gastroenteritis_nausea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_norovirus_gastroenteritis_nausea",
+      "relation": "has_symptom",
+      "source_id": "norovirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s19",
+          "locator": "Clinical presentation",
+          "title": "Norovirus",
+          "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/norovirus.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "nausea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_norovirus_gastroenteritis_abdominal_pain",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_norovirus_gastroenteritis_abdominal_pain",
+      "relation": "has_symptom",
+      "source_id": "norovirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s19",
+          "locator": "Clinical presentation",
+          "title": "Norovirus",
+          "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/norovirus.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "abdominal_pain",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_norovirus_gastroenteritis_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_norovirus_gastroenteritis_fever",
+      "relation": "has_symptom",
+      "source_id": "norovirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s19",
+          "locator": "Clinical presentation",
+          "title": "Norovirus",
+          "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/norovirus.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_rotavirus_gastroenteritis_watery_diarrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_rotavirus_gastroenteritis_watery_diarrhea",
+      "relation": "has_symptom",
+      "source_id": "rotavirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s21",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Rotavirus",
+          "url": "https://www.cdc.gov/rotavirus/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "watery_diarrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_rotavirus_gastroenteritis_vomiting",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_rotavirus_gastroenteritis_vomiting",
+      "relation": "has_symptom",
+      "source_id": "rotavirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s21",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Rotavirus",
+          "url": "https://www.cdc.gov/rotavirus/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vomiting",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_nontyphoidal_salmonellosis_diarrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_nontyphoidal_salmonellosis_diarrhea",
+      "relation": "has_symptom",
+      "source_id": "nontyphoidal_salmonellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s22",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Salmonellosis",
+          "url": "https://www.cdc.gov/salmonella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "diarrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_nontyphoidal_salmonellosis_blood_in_stool",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_nontyphoidal_salmonellosis_blood_in_stool",
+      "relation": "has_symptom",
+      "source_id": "nontyphoidal_salmonellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s22",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Salmonellosis",
+          "url": "https://www.cdc.gov/salmonella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "blood_in_stool",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_nontyphoidal_salmonellosis_abdominal_pain",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_nontyphoidal_salmonellosis_abdominal_pain",
+      "relation": "has_symptom",
+      "source_id": "nontyphoidal_salmonellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s22",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Salmonellosis",
+          "url": "https://www.cdc.gov/salmonella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "abdominal_pain",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_nontyphoidal_salmonellosis_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_nontyphoidal_salmonellosis_fever",
+      "relation": "has_symptom",
+      "source_id": "nontyphoidal_salmonellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s22",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Salmonellosis",
+          "url": "https://www.cdc.gov/salmonella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_nontyphoidal_salmonellosis_nausea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_nontyphoidal_salmonellosis_nausea",
+      "relation": "has_symptom",
+      "source_id": "nontyphoidal_salmonellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s22",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Salmonellosis",
+          "url": "https://www.cdc.gov/salmonella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "nausea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_nontyphoidal_salmonellosis_vomiting",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_nontyphoidal_salmonellosis_vomiting",
+      "relation": "has_symptom",
+      "source_id": "nontyphoidal_salmonellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s22",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Salmonellosis",
+          "url": "https://www.cdc.gov/salmonella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vomiting",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_nontyphoidal_salmonellosis_headache",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_nontyphoidal_salmonellosis_headache",
+      "relation": "has_symptom",
+      "source_id": "nontyphoidal_salmonellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s22",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Salmonellosis",
+          "url": "https://www.cdc.gov/salmonella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "headache",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_shigellosis_diarrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_shigellosis_diarrhea",
+      "relation": "has_symptom",
+      "source_id": "shigellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s23",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Shigellosis",
+          "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "diarrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_shigellosis_watery_diarrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_shigellosis_watery_diarrhea",
+      "relation": "has_symptom",
+      "source_id": "shigellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s23",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Shigellosis",
+          "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "watery_diarrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_shigellosis_blood_in_stool",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_shigellosis_blood_in_stool",
+      "relation": "has_symptom",
+      "source_id": "shigellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s23",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Shigellosis",
+          "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "blood_in_stool",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_shigellosis_abdominal_pain",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_shigellosis_abdominal_pain",
+      "relation": "has_symptom",
+      "source_id": "shigellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s23",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Shigellosis",
+          "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "abdominal_pain",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_shigellosis_tenesmus",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 3,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_shigellosis_tenesmus",
+      "relation": "has_symptom",
+      "source_id": "shigellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s23",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Shigellosis",
+          "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "tenesmus",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_shigellosis_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_shigellosis_fever",
+      "relation": "has_symptom",
+      "source_id": "shigellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s23",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Shigellosis",
+          "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_shigellosis_fatigue",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_shigellosis_fatigue",
+      "relation": "has_symptom",
+      "source_id": "shigellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s23",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Shigellosis",
+          "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fatigue",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_campylobacteriosis_diarrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_campylobacteriosis_diarrhea",
+      "relation": "has_symptom",
+      "source_id": "campylobacteriosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s25",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Campylobacter",
+          "url": "https://www.cdc.gov/campylobacter/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "diarrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_campylobacteriosis_blood_in_stool",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_campylobacteriosis_blood_in_stool",
+      "relation": "has_symptom",
+      "source_id": "campylobacteriosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s25",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Campylobacter",
+          "url": "https://www.cdc.gov/campylobacter/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "blood_in_stool",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_campylobacteriosis_abdominal_pain",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_campylobacteriosis_abdominal_pain",
+      "relation": "has_symptom",
+      "source_id": "campylobacteriosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s25",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Campylobacter",
+          "url": "https://www.cdc.gov/campylobacter/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "abdominal_pain",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_campylobacteriosis_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_campylobacteriosis_fever",
+      "relation": "has_symptom",
+      "source_id": "campylobacteriosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s25",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Campylobacter",
+          "url": "https://www.cdc.gov/campylobacter/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_campylobacteriosis_nausea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_campylobacteriosis_nausea",
+      "relation": "has_symptom",
+      "source_id": "campylobacteriosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s25",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Campylobacter",
+          "url": "https://www.cdc.gov/campylobacter/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "nausea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_campylobacteriosis_vomiting",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_campylobacteriosis_vomiting",
+      "relation": "has_symptom",
+      "source_id": "campylobacteriosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s25",
+          "locator": "Clinical features",
+          "title": "Clinical Overview of Campylobacter",
+          "url": "https://www.cdc.gov/campylobacter/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vomiting",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_fever",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_fever",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fever",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_fatigue",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_fatigue",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "fatigue",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_appetite_loss",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_appetite_loss",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "appetite_loss",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_nausea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_nausea",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "nausea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_vomiting",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_vomiting",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vomiting",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_diarrhea",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_diarrhea",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "diarrhea",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_abdominal_pain",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_abdominal_pain",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "abdominal_pain",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_jaundice",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_jaundice",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "jaundice",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_dark_urine",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_dark_urine",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "dark_urine",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_pale_stool",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 2,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_pale_stool",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "pale_stool",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_hepatitis_a_arthralgia",
+      "attributes": {
+        "context": "clinical_context_required",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_hepatitis_a_arthralgia",
+      "relation": "has_symptom",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s27",
+          "locator": "Signs and symptoms",
+          "title": "Symptoms of Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/signs-symptoms/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "arthralgia",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "sym_rubella_arthralgia",
+      "attributes": {
+        "context": "adults_especially_women",
+        "educational_weight": 1,
+        "stage": "any_stage"
+      },
+      "predicate": "symptom_profile/7",
+      "record_key": "profile_rubella_arthralgia",
+      "relation": "has_symptom",
+      "source_id": "rubella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s28",
+          "locator": "Symptoms",
+          "title": "Rubella",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/rubella"
+        }
+      ],
+      "status": "verified",
+      "target_id": "arthralgia",
+      "target_type": "symptom"
+    },
+    {
+      "assertion_id": "test_influenza_influenza_naat",
+      "attributes": {
+        "analyte_id": "influenza_viruses",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_influenza_influenza_naat,influenza_viruses)",
+      "relation": "investigated_by",
+      "source_id": "influenza",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s02",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Diagnosis for Flu",
+          "url": "https://www.cdc.gov/flu/testing/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "influenza_naat",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_covid19_sars_cov2_naat",
+      "attributes": {
+        "analyte_id": "sars_cov_2",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_covid19_sars_cov2_naat,sars_cov_2)",
+      "relation": "investigated_by",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s04",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Overview of Testing for SARS-CoV-2",
+          "url": "https://www.cdc.gov/covid/hcp/clinical-care/overview-testing-sars-cov-2.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "sars_cov2_naat",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_covid19_sars_cov2_antigen",
+      "attributes": {
+        "analyte_id": "sars_cov_2",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_covid19_sars_cov2_antigen,sars_cov_2)",
+      "relation": "investigated_by",
+      "source_id": "covid19",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s04",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Overview of Testing for SARS-CoV-2",
+          "url": "https://www.cdc.gov/covid/hcp/clinical-care/overview-testing-sars-cov-2.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "sars_cov2_antigen",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_pertussis_pertussis_pcr",
+      "attributes": {
+        "analyte_id": "bordetella_pertussis",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_pertussis_pertussis_pcr,bordetella_pertussis)",
+      "relation": "investigated_by",
+      "source_id": "pertussis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s06",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Laboratory Testing for Pertussis",
+          "url": "https://www.cdc.gov/pertussis/php/laboratories/"
+        }
+      ],
+      "status": "verified",
+      "target_id": "pertussis_pcr",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_measles_measles_rtpcr",
+      "attributes": {
+        "analyte_id": "measles_virus",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_measles_measles_rtpcr,measles_virus)",
+      "relation": "investigated_by",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s09",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Laboratory Testing for Measles",
+          "url": "https://www.cdc.gov/measles/php/laboratories/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "measles_rtpcr",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_measles_measles_igm",
+      "attributes": {
+        "analyte_id": "measles_virus",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_measles_measles_igm,measles_virus)",
+      "relation": "investigated_by",
+      "source_id": "measles",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s09",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Laboratory Testing for Measles",
+          "url": "https://www.cdc.gov/measles/php/laboratories/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "measles_igm",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_rubella_rubella_igm",
+      "attributes": {
+        "analyte_id": "rubella_virus",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_rubella_rubella_igm,rubella_virus)",
+      "relation": "investigated_by",
+      "source_id": "rubella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s11",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Serology Testing for Rubella",
+          "url": "https://www.cdc.gov/rubella/php/laboratories/serology-testing.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "rubella_igm",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_varicella_vzv_pcr",
+      "attributes": {
+        "analyte_id": "varicella_zoster_virus",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_varicella_vzv_pcr,varicella_zoster_virus)",
+      "relation": "investigated_by",
+      "source_id": "varicella",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s14",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Laboratory Testing for VZV",
+          "url": "https://www.cdc.gov/chickenpox/php/laboratories/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "vzv_pcr",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_gas_pharyngitis_gas_radt",
+      "attributes": {
+        "analyte_id": "streptococcus_pyogenes",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_gas_pharyngitis_gas_radt,streptococcus_pyogenes)",
+      "relation": "investigated_by",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "gas_radt",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_gas_pharyngitis_gas_throat_culture",
+      "attributes": {
+        "analyte_id": "streptococcus_pyogenes",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_gas_pharyngitis_gas_throat_culture,streptococcus_pyogenes)",
+      "relation": "investigated_by",
+      "source_id": "gas_pharyngitis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s16",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "gas_throat_culture",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_norovirus_gastroenteritis_stool_viral_pcr_panel",
+      "attributes": {
+        "analyte_id": "noroviruses",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_norovirus_gastroenteritis_stool_viral_pcr_panel,noroviruses)",
+      "relation": "investigated_by",
+      "source_id": "norovirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s20",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Laboratory Testing for Norovirus",
+          "url": "https://www.cdc.gov/norovirus/php/laboratories/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "stool_viral_pcr_panel",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_nontyphoidal_salmonellosis_stool_bacterial_culture",
+      "attributes": {
+        "analyte_id": "nontyphoidal_salmonella",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_nontyphoidal_salmonellosis_stool_bacterial_culture,nontyphoidal_salmonella)",
+      "relation": "investigated_by",
+      "source_id": "nontyphoidal_salmonellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s22",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Clinical Overview of Salmonellosis",
+          "url": "https://www.cdc.gov/salmonella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "stool_bacterial_culture",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_hepatitis_a_anti_hav_igm",
+      "attributes": {
+        "analyte_id": "hepatitis_a_virus",
+        "context": "method_timing_and_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_hepatitis_a_anti_hav_igm,hepatitis_a_virus)",
+      "relation": "investigated_by",
+      "source_id": "hepatitis_a",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s26",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Clinical Screening and Diagnosis for Hepatitis A",
+          "url": "https://www.cdc.gov/hepatitis-a/hcp/diagnosis-testing/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "anti_hav_igm",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_ebv_mononucleosis_ebv_serology_panel",
+      "attributes": {
+        "analyte_id": "vca_igm",
+        "context": "interpret_jointly",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_ebv_mononucleosis_ebv_serology_panel,vca_igm)",
+      "relation": "investigated_by",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s18",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Laboratory Testing for EBV",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "ebv_serology_panel",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_ebv_mononucleosis_ebv_serology_panel",
+      "attributes": {
+        "analyte_id": "vca_igg",
+        "context": "interpret_jointly",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_ebv_mononucleosis_ebv_serology_panel,vca_igg)",
+      "relation": "investigated_by",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s18",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Laboratory Testing for EBV",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "ebv_serology_panel",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_ebv_mononucleosis_ebv_serology_panel",
+      "attributes": {
+        "analyte_id": "ebna_igg",
+        "context": "interpret_jointly",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_ebv_mononucleosis_ebv_serology_panel,ebna_igg)",
+      "relation": "investigated_by",
+      "source_id": "ebv_mononucleosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s18",
+          "locator": "Testing and diagnosis / laboratory methods",
+          "title": "Laboratory Testing for EBV",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "ebv_serology_panel",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_rota_panel",
+      "attributes": {
+        "analyte_id": "rotaviruses",
+        "context": "panel_must_include_target",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_rota_panel,rotaviruses)",
+      "relation": "investigated_by",
+      "source_id": "rotavirus_gastroenteritis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s21",
+          "locator": "Testing and diagnosis",
+          "title": "Clinical Overview of Rotavirus",
+          "url": "https://www.cdc.gov/rotavirus/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "stool_viral_pcr_panel",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_shigellosis_culture",
+      "attributes": {
+        "analyte_id": "shigella_species",
+        "context": "target_specific_culture_conditions",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_shigellosis_culture,shigella_species)",
+      "relation": "investigated_by",
+      "source_id": "shigellosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s23",
+          "locator": "Testing and diagnosis / Diagnosis",
+          "title": "Clinical Overview of Shigellosis",
+          "url": "https://www.cdc.gov/shigella/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "stool_bacterial_culture",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_campylobacteriosis_culture",
+      "attributes": {
+        "analyte_id": "campylobacter_species",
+        "context": "target_specific_culture_conditions",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_campylobacteriosis_culture,campylobacter_species)",
+      "relation": "investigated_by",
+      "source_id": "campylobacteriosis",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s25",
+          "locator": "Testing and diagnosis / Diagnosis",
+          "title": "Clinical Overview of Campylobacter",
+          "url": "https://www.cdc.gov/campylobacter/hcp/clinical-overview/index.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "stool_bacterial_culture",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_scarlet_gas_radt",
+      "attributes": {
+        "analyte_id": "streptococcus_pyogenes",
+        "context": "clinical_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_scarlet_gas_radt,streptococcus_pyogenes)",
+      "relation": "investigated_by",
+      "source_id": "scarlet_fever",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s15",
+          "locator": "Testing and diagnosis",
+          "title": "Clinical Guidance for Scarlet Fever",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/scarlet-fever.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "gas_radt",
+      "target_type": "lab_test"
+    },
+    {
+      "assertion_id": "test_scarlet_gas_throat_culture",
+      "attributes": {
+        "analyte_id": "streptococcus_pyogenes",
+        "context": "clinical_context_required",
+        "role": "etiologic"
+      },
+      "predicate": "test_relevance/6",
+      "record_key": "marker(test_scarlet_gas_throat_culture,streptococcus_pyogenes)",
+      "relation": "investigated_by",
+      "source_id": "scarlet_fever",
+      "source_type": "disease",
+      "sources": [
+        {
+          "id": "s15",
+          "locator": "Testing and diagnosis",
+          "title": "Clinical Guidance for Scarlet Fever",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/scarlet-fever.html"
+        }
+      ],
+      "status": "verified",
+      "target_id": "gas_throat_culture",
+      "target_type": "lab_test"
+    }
+  ],
+  "origin": "Generated solely from Prolog reference IDs and verified symptom/lab relations, plus explicitly artificial sampling assumptions. No patient records or SQLite access.",
+  "limitations": [
+    "All numerical sampling parameters are author-defined simulation settings, not prevalence, sensitivity or clinical frequency.",
+    "Unlisted symptoms may occur in synthetic cases; the source catalog is incomplete.",
+    "Target is the intended generator class, not an independently established diagnosis.",
+    "Severity, duration and chronic conditions are sampled independently of disease; no clinical distributions are asserted.",
+    "Only qualitative analytes are used. ALT/bilirubin and laboratory reference ranges are excluded.",
+    "No co-infection or out-of-catalog target. No external or clinical validation.",
+    "Random masking and lab measurement availability use the same rates for all classes. Structural absence of severity/duration depends on symptom state."
+  ]
+}

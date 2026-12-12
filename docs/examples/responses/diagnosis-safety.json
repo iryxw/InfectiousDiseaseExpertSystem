@@ -1,0 +1,3312 @@
+{
+  "clinical_probability": false,
+  "forward": [
+    {
+      "conclusion": {
+        "args": [
+          "dyspnea",
+          "present"
+        ],
+        "functor": "sign"
+      },
+      "proof": {
+        "args": [
+          "r01_present",
+          [
+            {
+              "args": [
+                "dyspnea",
+                "present",
+                [
+                  {
+                    "args": [
+                      "dyspnea",
+                      "present",
+                      "severe",
+                      "unknown"
+                    ],
+                    "functor": "obs"
+                  }
+                ]
+              ],
+              "functor": "observed"
+            }
+          ]
+        ],
+        "functor": "proof"
+      }
+    },
+    {
+      "conclusion": {
+        "args": [
+          "covid19"
+        ],
+        "functor": "candidate"
+      },
+      "proof": {
+        "args": [
+          "r05_candidate",
+          [
+            {
+              "args": [
+                {
+                  "args": [
+                    "dyspnea",
+                    "present"
+                  ],
+                  "functor": "sign"
+                }
+              ],
+              "functor": "derived"
+            },
+            {
+              "args": [
+                "sym_covid19_dyspnea"
+              ],
+              "functor": "assertion"
+            }
+          ]
+        ],
+        "functor": "proof"
+      }
+    },
+    {
+      "conclusion": {
+        "args": [
+          "emergency_assessment"
+        ],
+        "functor": "alert"
+      },
+      "proof": {
+        "args": [
+          "r09_emergency",
+          [
+            {
+              "args": [
+                {
+                  "args": [
+                    "dyspnea",
+                    "present"
+                  ],
+                  "functor": "sign"
+                }
+              ],
+              "functor": "derived"
+            },
+            {
+              "args": [
+                "emergency_dyspnea"
+              ],
+              "functor": "assertion"
+            }
+          ]
+        ],
+        "functor": "proof"
+      }
+    },
+    {
+      "conclusion": {
+        "args": [
+          "respiratory"
+        ],
+        "functor": "consider_group"
+      },
+      "proof": {
+        "args": [
+          "r06_group",
+          [
+            {
+              "args": [
+                {
+                  "args": [
+                    "covid19"
+                  ],
+                  "functor": "candidate"
+                }
+              ],
+              "functor": "derived"
+            },
+            {
+              "args": [
+                "covid19",
+                "respiratory"
+              ],
+              "functor": "membership"
+            }
+          ]
+        ],
+        "functor": "proof"
+      }
+    },
+    {
+      "conclusion": {
+        "args": [
+          "safety",
+          "emergency_assessment"
+        ],
+        "functor": "priority"
+      },
+      "proof": {
+        "args": [
+          "r10_safety_first",
+          [
+            {
+              "args": [
+                {
+                  "args": [
+                    "emergency_assessment"
+                  ],
+                  "functor": "alert"
+                }
+              ],
+              "functor": "derived"
+            }
+          ]
+        ],
+        "functor": "proof"
+      }
+    }
+  ],
+  "input_completeness": {
+    "args": [
+      1,
+      40,
+      2.5
+    ],
+    "functor": "completeness"
+  },
+  "investigations": [
+    {
+      "args": [
+        "sars_cov2_antigen",
+        [
+          "sars_cov_2"
+        ],
+        [
+          "covid19"
+        ],
+        "clinician_decision_not_order"
+      ],
+      "functor": "recommendation"
+    },
+    {
+      "args": [
+        "sars_cov2_naat",
+        [
+          "sars_cov_2"
+        ],
+        [
+          "covid19"
+        ],
+        "clinician_decision_not_order"
+      ],
+      "functor": "recommendation"
+    }
+  ],
+  "knowledge_version": "stage5_v1",
+  "patient": null,
+  "questions": [
+    {
+      "id": {
+        "args": [
+          "age_group"
+        ],
+        "functor": "context"
+      },
+      "priority": 2,
+      "reason": "age_context_required",
+      "value": 0
+    },
+    {
+      "id": {
+        "args": [
+          "dyspnea"
+        ],
+        "functor": "metadata"
+      },
+      "priority": 2,
+      "reason": "clarify_severity_and_duration",
+      "value": 0
+    },
+    {
+      "id": {
+        "args": [
+          "smell_loss"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.13333333333333333
+    },
+    {
+      "id": {
+        "args": [
+          "taste_loss"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.13333333333333333
+    },
+    {
+      "id": {
+        "args": [
+          "chills"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "cough"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "diarrhea"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "fatigue"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "fever"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "headache"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "myalgia"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "nasal_congestion"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "nausea"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "rhinorrhea"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "sore_throat"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    },
+    {
+      "id": {
+        "args": [
+          "vomiting"
+        ],
+        "functor": "symptom"
+      },
+      "priority": 3,
+      "reason": {
+        "args": [
+          [
+            "covid19"
+          ]
+        ],
+        "functor": "distinguish"
+      },
+      "value": 0.06666666666666667
+    }
+  ],
+  "ranking": [
+    {
+      "components": [
+        {
+          "args": [
+            "chemosensory_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "chills_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "cough_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "dyspnea_group",
+            2,
+            2,
+            2,
+            [
+              {
+                "args": [
+                  "dyspnea",
+                  "present",
+                  2,
+                  "sym_covid19_dyspnea"
+                ],
+                "functor": "evidence"
+              }
+            ]
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fatigue_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "headache_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "myalgia_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nasal_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nausea_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "sore_throat_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "stool_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "vomiting_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 13.333333333333334,
+      "data_status": "limited_evidence",
+      "disease": "covid19",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "sars_cov2_naat",
+                "sars_cov_2",
+                "not_assessed",
+                [],
+                "test_covid19_sars_cov2_naat"
+              ],
+              "functor": "item"
+            },
+            {
+              "args": [
+                "sars_cov2_antigen",
+                "sars_cov_2",
+                "not_assessed",
+                [],
+                "test_covid19_sars_cov2_antigen"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 50,
+      "missing": [
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_covid19_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "chills",
+            "unknown",
+            [],
+            "sym_covid19_chills",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fatigue",
+            "unknown",
+            [],
+            "sym_covid19_fatigue",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "headache",
+            "unknown",
+            [],
+            "sym_covid19_headache",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "myalgia",
+            "unknown",
+            [],
+            "sym_covid19_myalgia",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "cough",
+            "unknown",
+            [],
+            "sym_covid19_cough",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "sore_throat",
+            "unknown",
+            [],
+            "sym_covid19_sore_throat",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "rhinorrhea",
+            "unknown",
+            [],
+            "sym_covid19_rhinorrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "nasal_congestion",
+            "unknown",
+            [],
+            "sym_covid19_nasal_congestion",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "smell_loss",
+            "unknown",
+            [],
+            "sym_covid19_smell_loss",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "taste_loss",
+            "unknown",
+            [],
+            "sym_covid19_taste_loss",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "nausea",
+            "unknown",
+            [],
+            "sym_covid19_nausea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "vomiting",
+            "unknown",
+            [],
+            "sym_covid19_vomiting",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "diarrhea",
+            "unknown",
+            [],
+            "sym_covid19_diarrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 1,
+      "rank": 1,
+      "score": 13.333333333333334,
+      "score_status": "calculated",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": [
+        {
+          "args": [
+            "dyspnea",
+            "present",
+            [
+              {
+                "args": [
+                  "severe",
+                  "unknown"
+                ],
+                "functor": "attributes"
+              }
+            ],
+            "sym_covid19_dyspnea",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ]
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "fatigue_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "headache_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "hepatomegaly_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "lymph_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "myalgia_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "rash_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "sore_throat_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "splenomegaly_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "ebv_mononucleosis",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "ebv_serology_panel",
+                "vca_igm",
+                "not_assessed",
+                [],
+                "test_ebv_mononucleosis_ebv_serology_panel"
+              ],
+              "functor": "item"
+            },
+            {
+              "args": [
+                "ebv_serology_panel",
+                "vca_igg",
+                "not_assessed",
+                [],
+                "test_ebv_mononucleosis_ebv_serology_panel"
+              ],
+              "functor": "item"
+            },
+            {
+              "args": [
+                "ebv_serology_panel",
+                "ebna_igg",
+                "not_assessed",
+                [],
+                "test_ebv_mononucleosis_ebv_serology_panel"
+              ],
+              "functor": "item"
+            }
+          ],
+          [
+            {
+              "args": [
+                "ebv_recent_pattern"
+              ],
+              "functor": "assertion"
+            }
+          ],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "fatigue",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_fatigue",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "sore_throat",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_sore_throat",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "headache",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_headache",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "myalgia",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_myalgia",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "cervical_lymphadenopathy",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_cervical_lymphadenopathy",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "splenomegaly",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_splenomegaly",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "hepatomegaly",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_hepatomegaly",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "rash",
+            "unknown",
+            [],
+            "sym_ebv_mononucleosis_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "rash_group",
+            3,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "varicella",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "vzv_pcr",
+                "varicella_zoster_virus",
+                "not_assessed",
+                [],
+                "test_varicella_vzv_pcr"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "rash",
+            "unknown",
+            [],
+            "sym_varicella_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "vesicular_rash",
+            "unknown",
+            [],
+            "sym_varicella_vesicular_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "itching",
+            "unknown",
+            [],
+            "sym_varicella_itching",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "abdominal_pain_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nausea_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "stool_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "vomiting_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "campylobacteriosis",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "stool_bacterial_culture",
+                "campylobacter_species",
+                "not_assessed",
+                [],
+                "test_campylobacteriosis_culture"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "diarrhea",
+            "unknown",
+            [],
+            "sym_campylobacteriosis_diarrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "blood_in_stool",
+            "unknown",
+            [],
+            "sym_campylobacteriosis_blood_in_stool",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "abdominal_pain",
+            "unknown",
+            [],
+            "sym_campylobacteriosis_abdominal_pain",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_campylobacteriosis_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "nausea",
+            "unknown",
+            [],
+            "sym_campylobacteriosis_nausea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "vomiting",
+            "unknown",
+            [],
+            "sym_campylobacteriosis_vomiting",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "cough_group",
+            3,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nasal_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "vomiting_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "pertussis",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "pertussis_pcr",
+                "bordetella_pertussis",
+                "not_assessed",
+                [],
+                "test_pertussis_pertussis_pcr"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "cough",
+            "unknown",
+            [],
+            "sym_pertussis_cough",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "paroxysmal_cough",
+            "unknown",
+            [],
+            "sym_pertussis_paroxysmal_cough",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "inspiratory_whoop",
+            "unknown",
+            [],
+            "sym_pertussis_inspiratory_whoop",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "posttussive_vomiting",
+            "unknown",
+            [],
+            "sym_pertussis_posttussive_vomiting",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "rhinorrhea",
+            "unknown",
+            [],
+            "sym_pertussis_rhinorrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "partial",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "conjunctivitis_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "cough_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fatigue_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "koplik_spots_group",
+            3,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nasal_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "rash_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "measles",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "measles_rtpcr",
+                "measles_virus",
+                "not_assessed",
+                [],
+                "test_measles_measles_rtpcr"
+              ],
+              "functor": "item"
+            },
+            {
+              "args": [
+                "measles_igm",
+                "measles_virus",
+                "not_assessed",
+                [],
+                "test_measles_measles_igm"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_measles_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fatigue",
+            "unknown",
+            [],
+            "sym_measles_fatigue",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "cough",
+            "unknown",
+            [],
+            "sym_measles_cough",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "rhinorrhea",
+            "unknown",
+            [],
+            "sym_measles_rhinorrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "conjunctivitis",
+            "unknown",
+            [],
+            "sym_measles_conjunctivitis",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "koplik_spots",
+            "unknown",
+            [],
+            "sym_measles_koplik_spots",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "rash",
+            "unknown",
+            [],
+            "sym_measles_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "maculopapular_rash",
+            "unknown",
+            [],
+            "sym_measles_maculopapular_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "partial",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "arthralgia_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "lymph_group",
+            3,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "rash_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "rubella",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "rubella_igm",
+                "rubella_virus",
+                "not_assessed",
+                [],
+                "test_rubella_rubella_igm"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_rubella_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "rash",
+            "unknown",
+            [],
+            "sym_rubella_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "maculopapular_rash",
+            "unknown",
+            [],
+            "sym_rubella_maculopapular_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "postauricular_lymphadenopathy",
+            "unknown",
+            [],
+            "sym_rubella_postauricular_lymphadenopathy",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "arthralgia",
+            "unknown",
+            [],
+            "sym_rubella_arthralgia",
+            "unknown"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "abdominal_pain_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "headache_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nausea_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "stool_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "vomiting_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "nontyphoidal_salmonellosis",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "stool_bacterial_culture",
+                "nontyphoidal_salmonella",
+                "not_assessed",
+                [],
+                "test_nontyphoidal_salmonellosis_stool_bacterial_culture"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "diarrhea",
+            "unknown",
+            [],
+            "sym_nontyphoidal_salmonellosis_diarrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "blood_in_stool",
+            "unknown",
+            [],
+            "sym_nontyphoidal_salmonellosis_blood_in_stool",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "abdominal_pain",
+            "unknown",
+            [],
+            "sym_nontyphoidal_salmonellosis_abdominal_pain",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_nontyphoidal_salmonellosis_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "nausea",
+            "unknown",
+            [],
+            "sym_nontyphoidal_salmonellosis_nausea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "vomiting",
+            "unknown",
+            [],
+            "sym_nontyphoidal_salmonellosis_vomiting",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "headache",
+            "unknown",
+            [],
+            "sym_nontyphoidal_salmonellosis_headache",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "abdominal_pain_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nausea_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "stool_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "vomiting_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "norovirus_gastroenteritis",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "stool_viral_pcr_panel",
+                "noroviruses",
+                "not_assessed",
+                [],
+                "test_norovirus_gastroenteritis_stool_viral_pcr_panel"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "vomiting",
+            "unknown",
+            [],
+            "sym_norovirus_gastroenteritis_vomiting",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "diarrhea",
+            "unknown",
+            [],
+            "sym_norovirus_gastroenteritis_diarrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "nausea",
+            "unknown",
+            [],
+            "sym_norovirus_gastroenteritis_nausea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "abdominal_pain",
+            "unknown",
+            [],
+            "sym_norovirus_gastroenteritis_abdominal_pain",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_norovirus_gastroenteritis_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "abdominal_pain_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "appetite_loss_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "arthralgia_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "dark_urine_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fatigue_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "jaundice_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nausea_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "pale_stool_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "stool_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "vomiting_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "hepatitis_a",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "anti_hav_igm",
+                "hepatitis_a_virus",
+                "not_assessed",
+                [],
+                "test_hepatitis_a_anti_hav_igm"
+              ],
+              "functor": "item"
+            },
+            {
+              "args": [
+                "liver_biochemistry_panel",
+                "alt",
+                "not_assessed",
+                [],
+                "test_hepatitis_a_liver_biochemistry_panel"
+              ],
+              "functor": "item"
+            },
+            {
+              "args": [
+                "liver_biochemistry_panel",
+                "total_bilirubin",
+                "not_assessed",
+                [],
+                "test_hepatitis_a_liver_biochemistry_panel"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_hepatitis_a_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fatigue",
+            "unknown",
+            [],
+            "sym_hepatitis_a_fatigue",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "appetite_loss",
+            "unknown",
+            [],
+            "sym_hepatitis_a_appetite_loss",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "nausea",
+            "unknown",
+            [],
+            "sym_hepatitis_a_nausea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "vomiting",
+            "unknown",
+            [],
+            "sym_hepatitis_a_vomiting",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "diarrhea",
+            "unknown",
+            [],
+            "sym_hepatitis_a_diarrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "abdominal_pain",
+            "unknown",
+            [],
+            "sym_hepatitis_a_abdominal_pain",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "jaundice",
+            "unknown",
+            [],
+            "sym_hepatitis_a_jaundice",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "dark_urine",
+            "unknown",
+            [],
+            "sym_hepatitis_a_dark_urine",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "pale_stool",
+            "unknown",
+            [],
+            "sym_hepatitis_a_pale_stool",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "arthralgia",
+            "unknown",
+            [],
+            "sym_hepatitis_a_arthralgia",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "stool_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "vomiting_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "rotavirus_gastroenteritis",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "stool_viral_pcr_panel",
+                "rotaviruses",
+                "not_assessed",
+                [],
+                "test_rota_panel"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "watery_diarrhea",
+            "unknown",
+            [],
+            "sym_rotavirus_gastroenteritis_watery_diarrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "vomiting",
+            "unknown",
+            [],
+            "sym_rotavirus_gastroenteritis_vomiting",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "chills_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "cough_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fatigue_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "headache_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "myalgia_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nasal_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "sore_throat_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "influenza",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "influenza_naat",
+                "influenza_viruses",
+                "not_assessed",
+                [],
+                "test_influenza_influenza_naat"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_influenza_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "chills",
+            "unknown",
+            [],
+            "sym_influenza_chills",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fatigue",
+            "unknown",
+            [],
+            "sym_influenza_fatigue",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "headache",
+            "unknown",
+            [],
+            "sym_influenza_headache",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "myalgia",
+            "unknown",
+            [],
+            "sym_influenza_myalgia",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "cough",
+            "unknown",
+            [],
+            "sym_influenza_cough",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "dry_cough",
+            "unknown",
+            [],
+            "sym_influenza_dry_cough",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "sore_throat",
+            "unknown",
+            [],
+            "sym_influenza_sore_throat",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "rhinorrhea",
+            "unknown",
+            [],
+            "sym_influenza_rhinorrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "rash_group",
+            3,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "strawberry_tongue_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "scarlet_fever",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "gas_radt",
+                "streptococcus_pyogenes",
+                "not_assessed",
+                [],
+                "test_scarlet_gas_radt"
+              ],
+              "functor": "item"
+            },
+            {
+              "args": [
+                "gas_throat_culture",
+                "streptococcus_pyogenes",
+                "not_assessed",
+                [],
+                "test_scarlet_gas_throat_culture"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "rash",
+            "unknown",
+            [],
+            "sym_scarlet_fever_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "sandpaper_rash",
+            "unknown",
+            [],
+            "sym_scarlet_fever_sandpaper_rash",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "strawberry_tongue",
+            "unknown",
+            [],
+            "sym_scarlet_fever_strawberry_tongue",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "abdominal_pain_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "headache_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "lymph_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "nausea_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "sore_throat_group",
+            2,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "vomiting_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "gas_pharyngitis",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "gas_radt",
+                "streptococcus_pyogenes",
+                "not_assessed",
+                [],
+                "test_gas_pharyngitis_gas_radt"
+              ],
+              "functor": "item"
+            },
+            {
+              "args": [
+                "gas_throat_culture",
+                "streptococcus_pyogenes",
+                "not_assessed",
+                [],
+                "test_gas_pharyngitis_gas_throat_culture"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_gas_pharyngitis_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "sore_throat",
+            "unknown",
+            [],
+            "sym_gas_pharyngitis_sore_throat",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "cervical_lymphadenopathy",
+            "unknown",
+            [],
+            "sym_gas_pharyngitis_cervical_lymphadenopathy",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "headache",
+            "unknown",
+            [],
+            "sym_gas_pharyngitis_headache",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "abdominal_pain",
+            "unknown",
+            [],
+            "sym_gas_pharyngitis_abdominal_pain",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "nausea",
+            "unknown",
+            [],
+            "sym_gas_pharyngitis_nausea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "vomiting",
+            "unknown",
+            [],
+            "sym_gas_pharyngitis_vomiting",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    },
+    {
+      "components": [
+        {
+          "args": [
+            "abdominal_pain_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fatigue_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "fever_group",
+            1,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        },
+        {
+          "args": [
+            "stool_group",
+            3,
+            0,
+            0,
+            []
+          ],
+          "functor": "component"
+        }
+      ],
+      "conflicts": [],
+      "contradicting": [],
+      "coverage": 0,
+      "data_status": "insufficient_data",
+      "disease": "shigellosis",
+      "laboratory": "not_assessed",
+      "laboratory_evidence": {
+        "args": [
+          [
+            {
+              "args": [
+                "stool_bacterial_culture",
+                "shigella_species",
+                "not_assessed",
+                [],
+                "test_shigellosis_culture"
+              ],
+              "functor": "item"
+            }
+          ],
+          [],
+          "not_a_diagnosis"
+        ],
+        "functor": "laboratory_evidence"
+      },
+      "metadata_completeness": 0,
+      "missing": [
+        {
+          "args": [
+            "diarrhea",
+            "unknown",
+            [],
+            "sym_shigellosis_diarrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "watery_diarrhea",
+            "unknown",
+            [],
+            "sym_shigellosis_watery_diarrhea",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "blood_in_stool",
+            "unknown",
+            [],
+            "sym_shigellosis_blood_in_stool",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "abdominal_pain",
+            "unknown",
+            [],
+            "sym_shigellosis_abdominal_pain",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "tenesmus",
+            "unknown",
+            [],
+            "sym_shigellosis_tenesmus",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fever",
+            "unknown",
+            [],
+            "sym_shigellosis_fever",
+            "applicable"
+          ],
+          "functor": "detail"
+        },
+        {
+          "args": [
+            "fatigue",
+            "unknown",
+            [],
+            "sym_shigellosis_fatigue",
+            "applicable"
+          ],
+          "functor": "detail"
+        }
+      ],
+      "positive_groups": 0,
+      "rank": null,
+      "score": null,
+      "score_status": "undefined",
+      "stage_context": {
+        "args": [
+          "unknown",
+          "not_curated",
+          []
+        ],
+        "functor": "stage_context"
+      },
+      "supporting": []
+    }
+  ],
+  "rounds": 3,
+  "safety": {
+    "alerts": [
+      {
+        "code": "alert",
+        "details": [
+          "emergency_assessment",
+          "dyspnea",
+          {
+            "args": [
+              "emergency_dyspnea",
+              [
+                {
+                  "args": [
+                    "dyspnea",
+                    "present",
+                    "severe",
+                    "unknown"
+                  ],
+                  "functor": "obs"
+                }
+              ]
+            ],
+            "functor": "proof"
+          }
+        ]
+      }
+    ],
+    "chronic_risks": [],
+    "coverage": "partial",
+    "priority": "emergency_assessment",
+    "restrictions": [
+      {
+        "code": "restriction",
+        "details": [
+          "amoxicillin_reference",
+          "amoxicillin_serious_beta_lactam_hypersensitivity",
+          "triggered",
+          {
+            "args": [
+              "restriction_amoxicillin_serious_beta_lactam_hypersensitivity",
+              {
+                "args": [
+                  "serious_beta_lactam_hypersensitivity"
+                ],
+                "functor": "history"
+              },
+              "present"
+            ],
+            "functor": "proof"
+          }
+        ]
+      },
+      {
+        "code": "restriction",
+        "details": [
+          "amoxicillin_reference",
+          "amoxicillin_mono_warning",
+          "unknown",
+          {
+            "args": [
+              "restriction_amoxicillin_mono_warning",
+              {
+                "args": [
+                  "ebv_mononucleosis"
+                ],
+                "functor": "disease_context"
+              },
+              "unknown"
+            ],
+            "functor": "proof"
+          }
+        ]
+      },
+      {
+        "code": "restriction",
+        "details": [
+          "ampicillin_reference",
+          "ampicillin_mono_warning",
+          "unknown",
+          {
+            "args": [
+              "restriction_ampicillin_mono_warning",
+              {
+                "args": [
+                  "ebv_mononucleosis"
+                ],
+                "functor": "disease_context"
+              },
+              "unknown"
+            ],
+            "functor": "proof"
+          }
+        ]
+      },
+      {
+        "code": "restriction",
+        "details": [
+          "aspirin_reference",
+          "aspirin_child_varicella",
+          "unknown",
+          {
+            "args": [
+              "restriction_aspirin_child_varicella",
+              {
+                "args": [
+                  [
+                    {
+                      "args": [
+                        "child"
+                      ],
+                      "functor": "age_group"
+                    },
+                    {
+                      "args": [
+                        "varicella"
+                      ],
+                      "functor": "disease_context"
+                    }
+                  ]
+                ],
+                "functor": "all"
+              },
+              "unknown"
+            ],
+            "functor": "proof"
+          }
+        ]
+      },
+      {
+        "code": "restriction",
+        "details": [
+          "loperamide_reference",
+          "loperamide_bloody_diarrhea",
+          "unknown",
+          {
+            "args": [
+              "restriction_loperamide_bloody_diarrhea",
+              {
+                "args": [
+                  "blood_in_stool"
+                ],
+                "functor": "symptom_context"
+              },
+              "unknown"
+            ],
+            "functor": "proof"
+          }
+        ]
+      }
+    ],
+    "treatment_safety": "unknown"
+  },
+  "status": "insufficient_data",
+  "version": "stage5_v1"
+}

@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant U as Synthetic user
+  participant A as Flask API
+  participant R as RecordService
+  participant DB as SQLite
+  participant D as DiagnosisService
+  participant P as PrologService / SWI
+  U->>A: Create patient and encounter
+  A->>R: Validate and create snapshot
+  R->>DB: Save draft and revision
+  U->>A: Complete encounter with revision
+  A->>R: Read draft
+  R->>DB: Check revision and status
+  R->>D: DiagnosisInput (no SQLite write lock)
+  D->>P: JSON code points, fixed operation
+  P-->>D: safety, ranking, proofs, questions
+  D-->>R: DiagnosisResult
+  R->>DB: BEGIN IMMEDIATE; check again
+  R->>DB: Insert result and mark completed; COMMIT
+  R-->>U: Immutable saved result
+  U->>A: Explicit hybrid reassessment
+  A-->>U: Current comparison; saved result unchanged

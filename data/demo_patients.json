@@ -1,0 +1,5 @@
+[
+  {"full_name":"Учебный Пациент Альфа (вымышленный)","age_months":300,"sex":"male","is_synthetic":true,"conditions":[{"condition_id":"asthma","state":"present"}],"conditions_completeness":"partial"},
+  {"full_name":"Учебная Пациентка Бета (вымышленная)","age_months":420,"sex":"female","is_synthetic":true,"conditions":[{"condition_id":"diabetes","state":"unknown"}],"conditions_completeness":"partial"},
+  {"full_name":"Учебный Пациент Гамма (вымышленный)","age_months":96,"sex":"unknown","is_synthetic":true,"conditions":[],"conditions_completeness":"not_collected"}
+]

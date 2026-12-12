@@ -1,0 +1,238 @@
+{
+  "conditions": {
+    "asthma": "absent",
+    "chronic_blood_disease": "absent",
+    "chronic_heart_disease": "unknown",
+    "chronic_kidney_disease": "absent",
+    "chronic_liver_disease": "absent",
+    "chronic_neurologic_disease": "present",
+    "copd": "unknown",
+    "diabetes": "unknown",
+    "hiv_infection": "unknown",
+    "malignancy": "absent"
+  },
+  "is_synthetic": true,
+  "labs": {
+    "anti_hav_igm:hepatitis_a_virus": "unknown",
+    "ebv_serology_panel:ebna_igg": "unknown",
+    "ebv_serology_panel:vca_igg": "negative",
+    "ebv_serology_panel:vca_igm": "unknown",
+    "gas_radt:streptococcus_pyogenes": "negative",
+    "gas_throat_culture:streptococcus_pyogenes": "unknown",
+    "influenza_naat:influenza_viruses": "unknown",
+    "measles_igm:measles_virus": "unknown",
+    "measles_rtpcr:measles_virus": "unknown",
+    "pertussis_pcr:bordetella_pertussis": "unknown",
+    "rubella_igm:rubella_virus": "unknown",
+    "sars_cov2_antigen:sars_cov_2": "unknown",
+    "sars_cov2_naat:sars_cov_2": "unknown",
+    "stool_bacterial_culture:campylobacter_species": "unknown",
+    "stool_bacterial_culture:nontyphoidal_salmonella": "unknown",
+    "stool_bacterial_culture:shigella_species": "unknown",
+    "stool_viral_pcr_panel:noroviruses": "negative",
+    "stool_viral_pcr_panel:rotaviruses": "unknown",
+    "vzv_pcr:varicella_zoster_virus": "unknown"
+  },
+  "symptoms": {
+    "abdominal_pain": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "appetite_loss": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "arthralgia": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "blood_in_stool": {
+      "duration_hours": 171.54,
+      "severity": "mild",
+      "state": "present"
+    },
+    "cervical_lymphadenopathy": {
+      "duration_hours": null,
+      "severity": "severe",
+      "state": "present"
+    },
+    "chills": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "conjunctivitis": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "cough": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "dark_urine": {
+      "duration_hours": 31.66,
+      "severity": "moderate",
+      "state": "present"
+    },
+    "diarrhea": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "dry_cough": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "dyspnea": {
+      "duration_hours": 44.04,
+      "severity": "unknown",
+      "state": "present"
+    },
+    "fatigue": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "fever": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "headache": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "hepatomegaly": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "inspiratory_whoop": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "itching": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "jaundice": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "koplik_spots": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "maculopapular_rash": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "myalgia": {
+      "duration_hours": null,
+      "severity": "mild",
+      "state": "present"
+    },
+    "nasal_congestion": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "nausea": {
+      "duration_hours": null,
+      "severity": "severe",
+      "state": "present"
+    },
+    "pale_stool": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "paroxysmal_cough": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "postauricular_lymphadenopathy": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "posttussive_vomiting": {
+      "duration_hours": null,
+      "severity": "mild",
+      "state": "present"
+    },
+    "rash": {
+      "duration_hours": 38.67,
+      "severity": "severe",
+      "state": "present"
+    },
+    "rhinorrhea": {
+      "duration_hours": 155.56,
+      "severity": "moderate",
+      "state": "present"
+    },
+    "sandpaper_rash": {
+      "duration_hours": 17.68,
+      "severity": "moderate",
+      "state": "present"
+    },
+    "smell_loss": {
+      "duration_hours": 39.5,
+      "severity": "severe",
+      "state": "present"
+    },
+    "sore_throat": {
+      "duration_hours": 32.83,
+      "severity": "moderate",
+      "state": "present"
+    },
+    "splenomegaly": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "strawberry_tongue": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "taste_loss": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "tenesmus": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "vesicular_rash": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    },
+    "vomiting": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "unknown"
+    },
+    "watery_diarrhea": {
+      "duration_hours": null,
+      "severity": "unknown",
+      "state": "absent"
+    }
+  }
+}

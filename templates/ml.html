@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Машинное обучение{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/ml.css') }}">{% endblock %}
+{% block content %}
+<div class="eyebrow">НЕЗАВИСИМОЕ СРАВНЕНИЕ МОДЕЛЕЙ</div>
+<h1>Машинное обучение</h1>
+<p class="lead">Сравнение классификаторов на сгенерированных сценариях 15 инфекций</p>
+<p class="muted">Результаты не являются диагнозом или клиническими вероятностями. ML не проверяет и не отменяет предупреждения безопасности.</p>
+<div id="ml-app">
+{% if report %}
+<section class="panel">
+  <h2>Данные и разделение</h2>
+  <p>{{ manifest.rows }} случаев · {{ manifest.classes }} классов · {{ report.feature_count }} исходных числовых признаков · пропущено {{ '%.1f'|format(report.missing_fraction * 100) }}% значений.</p>
+  <p>Симптомы, выраженность, длительность, качественные лабораторные маркеры и хронические состояния. Персональных данных и историй пациентов нет.</p>
+  <div class="ml-table"><table><caption>Разделение по независимым семействам сценариев</caption><thead><tr><th>Выборка</th><th>Случаев</th><th>Семейств</th></tr></thead><tbody>
+  {% for key, label in [('train','Обучение'),('validation','Валидация'),('test','Тест')] %}<tr><th>{{ label }}</th><td>{{ report.split[key].rows }}</td><td>{{ report.split[key].families }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <p>Варианты одного сценария целиком находятся в одной части. Импутация и масштабирование обучены только на обучающей выборке. Выбор модели — по macro-F1 на валидации; тест не использован для настройки.</p>
+  <p>Выбрана модель: <strong>{{ report.selected_model }}</strong>. Модели не переобучались на валидации перед итоговой оценкой.</p>
+  <p class="muted">Частоты симптомов, положительных маркеров и пропусков заданы автором для симуляции. Это не оценки распространённости, чувствительности анализов или клинической эффективности.</p>
+</section>
+<section class="panel">
+  <h2>Метрики на отложенном тестовом наборе</h2>
+  <div class="ml-table"><table><caption>Precision, Recall и F1 усреднены по 15 классам (macro)</caption><thead><tr><th>Модель</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>F1 валидации</th><th>F1 обучения</th></tr></thead><tbody>
+  {% for name, result in report.comparison.items() %}<tr><th>{{ name }}</th>{% for key in ['accuracy','precision_macro','recall_macro','f1_macro'] %}<td>{{ '%.4f'|format(result.test[key]) }}</td>{% endfor %}<td>{{ '%.4f'|format(result.validation.f1_macro) }}</td><td>{{ '%.4f'|format(result.train.f1_macro) }}</td></tr>{% endfor %}
+  <tr><th>Dummy: самый частый класс</th>{% for key in ['accuracy','precision_macro','recall_macro','f1_macro'] %}<td>{{ '%.4f'|format(report.baseline_test[key]) }}</td>{% endfor %}<td>—</td><td>—</td></tr>
+  </tbody></table></div>
+  <img class="ml-chart" src="{{ url_for('static', filename='ml/comparison.png') }}" alt="Сравнение Accuracy, Precision, Recall и F1 двух моделей на одном тесте">
+  <p>Эти показатели характеризуют воспроизведение искусственного генератора. Независимых клинических данных недостаточно для обоснованной оценки медицинского качества. Один групповой split не оценивает устойчивость результата.</p>
+  <p><strong>Выраженное переобучение:</strong> высокий F1 на обучении резко падает на новых семействах. Выбранная модель — лишь лучшая из двух в этом эксперименте; её качество низкое.</p>
+</section>
+{% for name, result in report.comparison.items() %}
+<section class="panel">
+  <h2>{{ name }}: ошибки и признаки</h2>
+  <img class="ml-chart" src="{{ url_for('static', filename='ml/confusion-' + name + '.png') }}" alt="Матрица ошибок {{ name }}: строки — целевые классы генератора, столбцы — прогнозы">
+  <details><summary>Числовая матрица и метрики каждого класса</summary>
+    <div class="ml-table"><table><caption>Порядок столбцов совпадает с порядком классов в строках</caption><thead><tr><th>Целевой класс</th>{% for label in report.labels %}<th>{{ loop.index }}</th>{% endfor %}</tr></thead><tbody>
+    {% for row in result.test.confusion_matrix %}<tr><th>{{ loop.index }}. {{ report.labels[loop.index0] }}</th>{% for count in row %}<td>{{ count }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody></table></div>
+    <div class="ml-table"><table><thead><tr><th>Класс</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody>{% for label in report.labels %}{% set values=result.test.per_class[label] %}<tr><th>{{ report.catalog.diseases[label] }}</th><td>{{ '%.3f'|format(values.precision) }}</td><td>{{ '%.3f'|format(values.recall) }}</td><td>{{ '%.3f'|format(values['f1-score']) }}</td><td>{{ values.support|int }}</td></tr>{% endfor %}</tbody></table></div>
+  </details>
+  <img class="ml-chart" src="{{ url_for('static', filename='ml/importance-' + name + '.png') }}" alt="15 признаков с наибольшей перестановочной важностью для {{ name }} на валидации">
+  <p class="muted">Перестановочная важность: изменение macro-F1 на валидации, 3 повтора. Коррелирующие признаки могут взаимно замещаться. Это зависимость модели от признака, не медицинская значимость.</p>
+</section>
+{% endfor %}
+<section class="panel"><h2>Примеры независимой классификации</h2><p>Первые пять случаев теста в фиксированном порядке, без отбора удачных прогнозов.</p>
+<div class="ml-table"><table><thead><tr><th>Случай</th><th>Целевой класс генератора</th><th>Выход модели</th></tr></thead><tbody>{% for example in report.examples %}<tr><th>{{ example.sample_id or 'Полностью неизвестный случай' }}</th><td>{{ report.catalog.diseases.get(example.expected, 'Не задан') }}</td><td>{{ example.prediction.label or 'Недостаточно данных' }}</td></tr>{% endfor %}</tbody></table></div>
+<p>Пустые и полностью неизвестные случаи не классифицируются. Даже непустой случай может быть вне 15 классов: модуль пока не умеет выявлять такие случаи.</p></section>
+{% else %}<section class="panel" role="alert"><h2>Результаты обучения недоступны</h2><p>Локальный отчёт отсутствует или повреждён. Повторите открытие раздела после подготовки результатов эксперимента.</p><a href="{{ url_for('pages.ml') }}">Повторить</a></section>{% endif %}
+</div>
+{% endblock %}

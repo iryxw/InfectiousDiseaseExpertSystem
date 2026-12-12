@@ -1,0 +1,1205 @@
+{
+  "documents": [
+    {
+      "file": "README.md",
+      "sha256": "89d99e4375b9530c4697da1d98564398cbab2c0b0bf66831ebb236bc7ff3999d",
+      "bytes": 26241,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/api.md",
+      "sha256": "0d0d511c1ab52218077936e2c116bb9db3266aa965c5654bf17cb82ddc50c481",
+      "bytes": 22187,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/database-stage7.md",
+      "sha256": "3f344fddc17be6b8f945e0e898d59d8fe7ef1b19a1147475634939334fc6b59d",
+      "bytes": 20971,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/domain-model.md",
+      "sha256": "7dbf1758d2a6882887bf25a7ce25c976576d01b1469f5428198a88df6f382a75",
+      "bytes": 95496,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/environment-stage1.md",
+      "sha256": "59bf5ad7a10711dc7e037e053e7db5cf3bcbbf0e150be57bae10616b9afcd807",
+      "bytes": 4429,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/explanation-stage9.md",
+      "sha256": "009b4744b32e53d0d461cf9557e53e696d4ccbca1e8a5c76aee58fa661303439",
+      "bytes": 26586,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/final-testing-stage14.md",
+      "sha256": "4be526a77624c1a622e4cbc6b37d857789885baa6af3968b9950847a5ada8660",
+      "bytes": 33918,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/hybrid-stage13.md",
+      "sha256": "854cc0d948862ee63b5ceb2648de934532541257c22f2ad4f66119c516f92ca2",
+      "bytes": 32535,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/inference-stage5.md",
+      "sha256": "369f76a9e469b9cbed98e3639d0073223c3b325f2d265408d869feddccc8cfea",
+      "bytes": 41641,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/integration-stage6.md",
+      "sha256": "593ad2662a78fc8f02807d908a473bd6b2880f635b881f9f3c11af17885eaf9b",
+      "bytes": 17518,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/knowledge-base-stage4.md",
+      "sha256": "7ce75bb609e9a1ea845ce58634a1ab706331d25ee2d49886c885b81dd94639a9",
+      "bytes": 31392,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/ml-stage12.md",
+      "sha256": "b63c5d520197093e1d26c1bd2823810075cf2af8ee53fe684a5ed8116a5d11cf",
+      "bytes": 30972,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/offline-audit.md",
+      "sha256": "d65d8b364805fefeb97f4ef6d00c74580eca0f9b16801825e5410ae10c80f38a",
+      "bytes": 24423,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/ontology-stage11.md",
+      "sha256": "8e9d26a9fd264af48673325db49a1aa0e15d602345bee4f62e28ca7f473c8afe",
+      "bytes": 21211,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/scaffold-stage2.md",
+      "sha256": "d046d904cd21ef4cd381b998d356c029f8a3d430d0b5434404655f2eadd04a76",
+      "bytes": 6116,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/semantic-network-stage10.md",
+      "sha256": "746025636e669d5fc028c53219a89b1df90af555f3972aca14c9806ee57ad89e",
+      "bytes": 28236,
+      "unclosed_code_fence": false
+    },
+    {
+      "file": "docs/ui-stage8.md",
+      "sha256": "0645ad76eda3bca50f9818433539a32e6733fc8e8509a8451111b93e95ffe30e",
+      "bytes": 19509,
+      "unclosed_code_fence": false
+    }
+  ],
+  "broken_local_links": [],
+  "external_links_not_revalidated": 60,
+  "mermaid_blocks": [
+    {
+      "file": "docs/database-stage7.md",
+      "source": "erDiagram\n    PATIENTS ||--o{ PATIENT_CONDITIONS : current_history\n    PATIENTS o|--o{ ENCOUNTERS : nullable_current_link\n    ENCOUNTERS ||--o{ SYMPTOM_OBSERVATIONS : contains\n    ENCOUNTERS ||--o{ LAB_RESULTS : contains\n    ENCOUNTERS ||--o| DIAGNOSIS_RESULTS : completed_result\n    PATIENTS {\n        text id PK\n        text full_name\n        integer age_months\n        text sex\n        integer is_synthetic\n        text conditions_completeness\n        integer revision\n    }\n    PATIENT_CONDITIONS {\n        text patient_id PK,FK\n        text condition_id PK\n        text state\n    }\n    ENCOUNTERS {\n        text id PK\n        text patient_id FK\n        text status\n        text observed_at\n        text patient_snapshot_json\n        text context_json\n        text asked_json\n        integer revision\n        text completed_at\n    }\n    SYMPTOM_OBSERVATIONS {\n        text encounter_id PK,FK\n        integer position PK\n        text symptom_id\n        text state\n        text severity\n        text duration_json\n    }\n    LAB_RESULTS {\n        text encounter_id PK,FK\n        integer position PK\n        text test_id\n        text analyte_id\n        text specimen\n        text workflow\n        text value_json\n        text quality\n        text timing_json\n    }\n    DIAGNOSIS_RESULTS {\n        text encounter_id PK,FK\n        text input_snapshot_json\n        text result_json\n        text algorithm_version\n        text knowledge_version\n        text knowledge_sha256\n        text created_at\n    }"
+    },
+    {
+      "file": "docs/domain-model.md",
+      "source": "erDiagram\n    PATIENT ||--o{ ENCOUNTER : has\n    PATIENT ||--o{ PATIENT_CONDITION : has_history\n    CHRONIC_CONDITION ||--o{ PATIENT_CONDITION : describes\n    ENCOUNTER ||--o| ENCOUNTER_CONTEXT : records\n    ENCOUNTER ||--o{ SYMPTOM_OBSERVATION : records\n    SYMPTOM ||--o{ SYMPTOM_OBSERVATION : identifies\n    SYMPTOM o|--o{ SYMPTOM : parent_of\n    ENCOUNTER ||--o{ LAB_RESULT : records\n    LAB_TEST ||--o{ LAB_RESULT : defines\n    ENCOUNTER ||--o{ HYPOTHESIS : considers\n    DISEASE ||--o{ HYPOTHESIS : identifies\n    HYPOTHESIS ||--o{ STAGE_ASSESSMENT : has\n    DISEASE_STAGE o|--o{ STAGE_ASSESSMENT : identifies\n    DISEASE ||--o{ DISEASE_STAGE : has\n    DISEASE }o--o{ DISEASE_GROUP : belongs_to\n    DISEASE_GROUP o|--o{ DISEASE_GROUP : parent_of\n    DISEASE }o--o{ PATHOGEN : caused_by\n    DISEASE }o--o{ SYMPTOM : symptom_profile\n    DISEASE }o--o{ LAB_TEST : investigated_by\n    DISEASE }o--o{ TREATMENT_REFERENCE : reference_indication\n    TREATMENT_REFERENCE }o--o{ CONTRAINDICATION : restricted_by\n    DISEASE ||--o{ SEASON_PROFILE : has\n    MEDICAL_ASSERTION ||--o{ ASSERTION_EVIDENCE : justified_by\n    KNOWLEDGE_SOURCE ||--o{ ASSERTION_EVIDENCE : supplies\n\n    PATIENT {\n        string patient_id PK\n        string synthetic_full_name\n        boolean is_synthetic\n        string sex\n    }\n    ENCOUNTER {\n        string encounter_id PK\n        string patient_id FK\n        datetime observed_at\n        int age_months\n        string onset_precision\n        string region\n    }\n    SYMPTOM_OBSERVATION {\n        string observation_id PK\n        string encounter_id FK\n        string symptom_id FK\n        string state\n        string severity\n        string time_spec\n    }\n    DISEASE {\n        string disease_id PK\n        string label\n        string scope\n        string review_status\n    }\n    LAB_RESULT {\n        string result_id PK\n        string encounter_id FK\n        string test_id FK\n        string analyte_id\n        string workflow_status\n        string value_term\n    }\n    HYPOTHESIS {\n        string hypothesis_id PK\n        string encounter_id FK\n        string disease_id FK\n        string data_status\n        float score\n        float coverage\n        string knowledge_version\n    }\n    STAGE_ASSESSMENT {\n        string assessment_id PK\n        string hypothesis_id FK\n        string stage_id FK\n        string assessment_status\n    }\n    MEDICAL_ASSERTION {\n        string assertion_id PK\n        string relation_kind\n        string review_status\n        string version\n    }"
+    },
+    {
+      "file": "docs/hybrid-stage13.md",
+      "source": "flowchart TD\n  A[\"Синтетический снимок DiagnosisInput\"] --> V[\"Структурная проверка\"]\n  V --> P[\"DiagnosisService → Prolog\"]\n  V --> X[\"Явная проекция в формат ML\"]\n  X --> M[\"MLService → сохранённый Random Forest\"]\n  P --> R[\"Сопоставление статусов, множеств и лидеров\"]\n  M --> R\n  R --> H[\"Основной отчёт Prolog без изменений + ML отдельно + объяснение\"]"
+    },
+    {
+      "file": "docs/semantic-network-stage10.md",
+      "source": "flowchart LR\n  flu[\"Сезонный грипп\"] -->|\"has_symptom\"| fever[\"Лихорадка\"]\n  covid[\"COVID-19\"] -->|\"has_symptom\"| fever\n  covid -->|\"caused_by\"| virus[\"SARS-CoV-2\"]"
+    }
+  ],
+  "screenshots_and_charts": [
+    {
+      "file": "docs/screenshots/01-patients.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/02-patient-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/03-diagnosis-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/04-laboratory-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/05-saved-result.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/06-hypothesis-explanation.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/07-history.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/08-diseases.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/09-disease-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/10-knowledge.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/11-service-error.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/12-mobile-result.png",
+      "width": 390,
+      "height": 8400
+    },
+    {
+      "file": "docs/screenshots/13-mobile-input.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage10/01-influenza-neighborhood.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage10/01-patients.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/02-full-network.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage10/02-patient-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/03-diagnosis-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/03-structural-path.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage10/04-laboratory-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/04-synthetic-encounter.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage10/05-mobile-network.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage10/05-saved-result.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/06-hypothesis-explanation.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/07-history.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/08-diseases.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/09-disease-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/10-knowledge.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/11-service-error.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/12-mobile-result.png",
+      "width": 390,
+      "height": 8513
+    },
+    {
+      "file": "docs/screenshots/stage10/13-mobile-input.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage10/regression-stage9/explanation-chain.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/regression-stage9/explanation-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage10/regression-stage9/explanation-safety.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage10/regression-stage9/explanation-score.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/01-influenza.png",
+      "width": 1440,
+      "height": 4218
+    },
+    {
+      "file": "docs/screenshots/stage11/01-patients.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/02-classes.png",
+      "width": 1440,
+      "height": 2932
+    },
+    {
+      "file": "docs/screenshots/stage11/02-patient-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/03-diagnosis-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/03-property.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/04-laboratory-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/04-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage11/05-saved-result.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/06-hypothesis-explanation.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/07-history.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/08-diseases.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/09-disease-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/10-knowledge.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/11-service-error.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/12-mobile-result.png",
+      "width": 390,
+      "height": 8513
+    },
+    {
+      "file": "docs/screenshots/stage11/13-mobile-input.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage11/protege-1.png",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/01-influenza-neighborhood.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/01-patients.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/02-full-network.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/02-patient-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/03-diagnosis-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/03-structural-path.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/04-laboratory-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/04-synthetic-encounter.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/05-mobile-network.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/05-saved-result.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/06-hypothesis-explanation.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/07-history.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/08-diseases.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/09-disease-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/10-knowledge.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/11-service-error.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/12-mobile-result.png",
+      "width": 390,
+      "height": 8513
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/13-mobile-input.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/regression-stage9/explanation-chain.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/regression-stage9/explanation-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/regression-stage9/explanation-safety.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage11/regression-stage10/regression-stage9/explanation-score.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/01-overview.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/01-patients.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/02-comparison.png",
+      "width": 1102,
+      "height": 1042
+    },
+    {
+      "file": "docs/screenshots/stage12/02-patient-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/03-diagnosis-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/03-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage12/04-laboratory-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/05-saved-result.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/06-hypothesis-explanation.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/07-history.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/08-diseases.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/09-disease-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/10-knowledge.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/11-service-error.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/12-mobile-result.png",
+      "width": 390,
+      "height": 8554
+    },
+    {
+      "file": "docs/screenshots/stage12/13-mobile-input.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/01-influenza-neighborhood.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/02-full-network.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/03-structural-path.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/04-synthetic-encounter.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/05-mobile-network.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/regression-stage9/explanation-chain.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/regression-stage9/explanation-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/regression-stage9/explanation-safety.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage10/regression-stage9/explanation-score.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage11/01-influenza.png",
+      "width": 1440,
+      "height": 4218
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage11/02-classes.png",
+      "width": 1440,
+      "height": 2932
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage11/03-property.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage12/regression-stage11/04-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage13/01-patients.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/01-saved-safety.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/02-agreement.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/02-patient-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/03-diagnosis-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/03-disagreement.png",
+      "width": 1102,
+      "height": 599
+    },
+    {
+      "file": "docs/screenshots/stage13/04-laboratory-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/04-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage13/05-saved-result.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/06-hypothesis-explanation.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/07-history.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/08-diseases.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/09-disease-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/10-knowledge.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/11-service-error.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/12-mobile-result.png",
+      "width": 390,
+      "height": 8554
+    },
+    {
+      "file": "docs/screenshots/stage13/13-mobile-input.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/01-overview.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/02-comparison.png",
+      "width": 1102,
+      "height": 1042
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/03-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/01-influenza-neighborhood.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/02-full-network.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/03-structural-path.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/04-synthetic-encounter.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/05-mobile-network.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/regression-stage9/explanation-chain.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/regression-stage9/explanation-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/regression-stage9/explanation-safety.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage10/regression-stage9/explanation-score.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage11/01-influenza.png",
+      "width": 1440,
+      "height": 4218
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage11/02-classes.png",
+      "width": 1440,
+      "height": 2932
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage11/03-property.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage13/regression-stage12/regression-stage11/04-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/01-patients-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/01-patients-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/01-patients.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/02-diagnosis-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/02-diagnosis-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/02-patient-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/03-diagnosis-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/03-history-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/03-history-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/04-diseases-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/04-diseases-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/04-laboratory-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/05-disease-card-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/05-disease-card-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/05-saved-result.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/06-hypothesis-explanation.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/06-knowledge-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/06-knowledge-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/07-history.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/07-network-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/07-network-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/08-diseases.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/08-ontology-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/08-ontology-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/09-disease-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/09-ml-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/09-ml-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/10-hybrid-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/10-hybrid-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/10-knowledge.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/11-evaluation-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/11-evaluation-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/11-service-error.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/12-mobile-result.png",
+      "width": 390,
+      "height": 8554
+    },
+    {
+      "file": "docs/screenshots/stage14/12-storage-error-desktop.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/13-mobile-input.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/01-saved-safety.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/02-agreement.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/03-disagreement.png",
+      "width": 1102,
+      "height": 599
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/04-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/01-overview.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/02-comparison.png",
+      "width": 1102,
+      "height": 1042
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/03-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/01-influenza-neighborhood.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/02-full-network.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/03-structural-path.png",
+      "width": 1102,
+      "height": 707
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/04-synthetic-encounter.png",
+      "width": 1102,
+      "height": 741
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/05-mobile-network.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/regression-stage9/explanation-chain.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/regression-stage9/explanation-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/regression-stage9/explanation-safety.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage10/regression-stage9/explanation-score.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage11/01-influenza.png",
+      "width": 1440,
+      "height": 4218
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage11/02-classes.png",
+      "width": 1440,
+      "height": 2932
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage11/03-property.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage14/regression-stage13/regression-stage12/regression-stage11/04-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage9/01-patients.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/02-patient-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/03-diagnosis-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/04-laboratory-input.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/05-saved-result.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/06-hypothesis-explanation.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/07-history.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/08-diseases.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/09-disease-card.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/10-knowledge.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/11-service-error.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/12-mobile-result.png",
+      "width": 390,
+      "height": 8513
+    },
+    {
+      "file": "docs/screenshots/stage9/13-mobile-input.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage9/explanation-chain.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/explanation-mobile.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "docs/screenshots/stage9/explanation-safety.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "docs/screenshots/stage9/explanation-score.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "static/ml/comparison.png",
+      "width": 1198,
+      "height": 651
+    },
+    {
+      "file": "static/ml/confusion-logistic_regression.png",
+      "width": 1545,
+      "height": 1397
+    },
+    {
+      "file": "static/ml/confusion-random_forest.png",
+      "width": 1545,
+      "height": 1397
+    },
+    {
+      "file": "static/ml/importance-logistic_regression.png",
+      "width": 1724,
+      "height": 935
+    },
+    {
+      "file": "static/ml/importance-random_forest.png",
+      "width": 1755,
+      "height": 935
+    }
+  ],
+  "invalid_images": [],
+  "diagram_scope": "Mermaid source inventory and manual consistency review. No Mermaid renderer added; live SVG network and explanation graph exercised in Chrome."
+}

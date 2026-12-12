@@ -1,0 +1,978 @@
+{
+  "python": "3.13.3",
+  "owlready2": "0.51",
+  "owl_sha256": "aa51ccc58ca24f8a50e4c286a3b7c5374da53a2b1a624a9bb630f648d3b9f7a2",
+  "protected_sha256": {
+    "AGENTS.md": "e9d98ce6e9721d80ac1bb3c00221a40d4bcc5d6e233aaf5c27ffa23b9777daf9",
+    "Kursovoy_otchet.docx": "db1cb47f8386ff3ed3aec2619fb47b4e94cc63b8954f403ff6abbca316ae9bb8"
+  },
+  "reasoners": [
+    {
+      "java": "java",
+      "version": "java version \"1.8.0_503\"\nJava(TM) SE Runtime Environment (build 1.8.0_503-b01)\nJava HotSpot(TM) 64-Bit Server VM (build 25.503-b01, mixed mode)",
+      "engine": "Owlready2 bundled HermiT",
+      "result": {
+        "consistent": true,
+        "unsatisfiable_classes": []
+      }
+    },
+    {
+      "java": "C:\\Users\\Пользователь\\AppData\\Local\\Programs\\Protege-5.6.9\\jre\\bin\\java.exe",
+      "version": "openjdk version \"11.0.25\" 2024-10-15\nOpenJDK Runtime Environment Temurin-11.0.25+9 (build 11.0.25+9)\nOpenJDK 64-Bit Server VM Temurin-11.0.25+9 (build 11.0.25+9, mixed mode)",
+      "engine": "Owlready2 bundled HermiT",
+      "result": {
+        "consistent": true,
+        "unsatisfiable_classes": []
+      }
+    }
+  ],
+  "python_external_network_blocked": true,
+  "statistics": {
+    "classes": 14,
+    "object_properties": 22,
+    "data_properties": 8,
+    "individuals": 119,
+    "individual_types": {
+      "Disease": 15,
+      "Symptom": 40,
+      "Pathogen": 14,
+      "DiseaseGroup": 5,
+      "LaboratoryTest": 15,
+      "ChronicCondition": 10,
+      "Treatment": 10,
+      "DiseaseStage": 5,
+      "Contraindication": 5
+    },
+    "knowledge_sha256": [
+      "741183710af99406afc7f947d80c185953e5b75b16faab8d5ca4ed903ab2c370"
+    ]
+  },
+  "examples": {
+    "search_influenza": [
+      {
+        "id": "disease:influenza",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#disease:influenza",
+        "label": "Сезонный грипп",
+        "classes": [
+          "Disease"
+        ],
+        "properties": {
+          "hasChronicRisk": [
+            "ontology.chronic_condition:asthma",
+            "ontology.chronic_condition:copd",
+            "ontology.chronic_condition:diabetes",
+            "ontology.chronic_condition:chronic_heart_disease",
+            "ontology.chronic_condition:chronic_kidney_disease",
+            "ontology.chronic_condition:chronic_liver_disease",
+            "ontology.chronic_condition:chronic_neurologic_disease",
+            "ontology.chronic_condition:chronic_blood_disease",
+            "ontology.chronic_condition:hiv_infection",
+            "ontology.chronic_condition:malignancy"
+          ],
+          "hasSymptom": [
+            "ontology.symptom:fever",
+            "ontology.symptom:chills",
+            "ontology.symptom:fatigue",
+            "ontology.symptom:headache",
+            "ontology.symptom:myalgia",
+            "ontology.symptom:cough",
+            "ontology.symptom:dry_cough",
+            "ontology.symptom:sore_throat",
+            "ontology.symptom:rhinorrhea"
+          ],
+          "name": [
+            "Сезонный грипп"
+          ],
+          "causedBy": [
+            "ontology.pathogen:influenza_viruses"
+          ],
+          "stableId": [
+            "disease:influenza"
+          ],
+          "detectedBy": [
+            "ontology.lab_test:influenza_naat"
+          ],
+          "hasTreatment": [
+            "ontology.treatment:influenza_antivirals"
+          ],
+          "label": [
+            "Сезонный грипп"
+          ],
+          "prologMetadata": [
+            "{\"scope\": \"Сезонная инфекция; вне рамок — зоонозный грипп\"}"
+          ],
+          "incubationPeriod": [
+            "hours(24,96); reported_range; endpoint=first_symptoms"
+          ],
+          "belongsToGroup": [
+            "ontology.disease_group:respiratory"
+          ]
+        },
+        "evidence": [
+          {
+            "assertion_id": "risk_flu_asthma",
+            "attributes": {
+              "required_context": "condition_subtype_and_activity_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_asthma",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "asthma",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_copd",
+            "attributes": {
+              "required_context": "condition_subtype_and_activity_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_copd",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "copd",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_diabetes",
+            "attributes": {
+              "required_context": "condition_subtype_and_activity_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_diabetes",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "diabetes",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_chronic_heart_disease",
+            "attributes": {
+              "required_context": "condition_subtype_and_activity_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_chronic_heart_disease",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "chronic_heart_disease",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_chronic_kidney_disease",
+            "attributes": {
+              "required_context": "condition_subtype_and_activity_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_chronic_kidney_disease",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "chronic_kidney_disease",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_chronic_liver_disease",
+            "attributes": {
+              "required_context": "condition_subtype_and_activity_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_chronic_liver_disease",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "chronic_liver_disease",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_chronic_neurologic_disease",
+            "attributes": {
+              "required_context": "condition_subtype_and_activity_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_chronic_neurologic_disease",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "chronic_neurologic_disease",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_chronic_blood_disease",
+            "attributes": {
+              "required_context": "condition_subtype_and_activity_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_chronic_blood_disease",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "chronic_blood_disease",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_hiv_infection",
+            "attributes": {
+              "required_context": "immunosuppression_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_hiv_infection",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "hiv_infection",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "risk_flu_malignancy",
+            "attributes": {
+              "required_context": "immunosuppression_required",
+              "role": "complication_risk"
+            },
+            "predicate": "condition_risk/5",
+            "record_key": "risk_flu_malignancy",
+            "relation": "chronic_risk",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s29",
+                "locator": "People at increased risk",
+                "title": "People at Increased Risk for Flu Complications",
+                "url": "https://www.cdc.gov/flu/highrisk/index.htm"
+              }
+            ],
+            "status": "verified",
+            "target_id": "malignancy",
+            "target_type": "chronic_condition"
+          },
+          {
+            "assertion_id": "sym_influenza_fever",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 1,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_fever",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "fever",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "sym_influenza_chills",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 1,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_chills",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "chills",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "sym_influenza_fatigue",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 1,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_fatigue",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "fatigue",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "sym_influenza_headache",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 1,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_headache",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "headache",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "sym_influenza_myalgia",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 2,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_myalgia",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "myalgia",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "sym_influenza_cough",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 1,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_cough",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "cough",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "sym_influenza_dry_cough",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 2,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_dry_cough",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "dry_cough",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "sym_influenza_sore_throat",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 1,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_sore_throat",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "sore_throat",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "sym_influenza_rhinorrhea",
+            "attributes": {
+              "context": "clinical_context_required",
+              "educational_weight": 1,
+              "stage": "any_stage"
+            },
+            "predicate": "symptom_profile/7",
+            "record_key": "profile_influenza_rhinorrhea",
+            "relation": "has_symptom",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Uncomplicated influenza",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "rhinorrhea",
+            "target_type": "symptom"
+          },
+          {
+            "assertion_id": "etiology_influenza",
+            "attributes": {},
+            "predicate": "caused_by/3",
+            "record_key": "etiology_influenza",
+            "relation": "caused_by",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s01",
+                "locator": "Cause / Introduction / Overview",
+                "title": "Clinical Signs and Symptoms of Influenza",
+                "url": "https://www.cdc.gov/flu/hcp/clinical-signs/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "influenza_viruses",
+            "target_type": "pathogen"
+          },
+          {
+            "assertion_id": "test_influenza_influenza_naat",
+            "attributes": {
+              "analyte_id": "influenza_viruses",
+              "context": "method_timing_and_context_required",
+              "role": "etiologic"
+            },
+            "predicate": "test_relevance/6",
+            "record_key": "marker(test_influenza_influenza_naat,influenza_viruses)",
+            "relation": "investigated_by",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s02",
+                "locator": "Testing and diagnosis / laboratory methods",
+                "title": "Diagnosis for Flu",
+                "url": "https://www.cdc.gov/flu/testing/"
+              }
+            ],
+            "status": "verified",
+            "target_id": "influenza_naat",
+            "target_type": "lab_test"
+          },
+          {
+            "assertion_id": "treat_influenza_influenza_antivirals",
+            "attributes": {
+              "context": "reference_only_clinician_decision"
+            },
+            "predicate": "treatment_indication/4",
+            "record_key": "treat_influenza_influenza_antivirals",
+            "relation": "treatment_reference",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [
+              {
+                "id": "s45",
+                "locator": "Treatment / Patient management",
+                "title": "Treatment of Flu",
+                "url": "https://www.cdc.gov/flu/treatment/index.html"
+              }
+            ],
+            "status": "verified",
+            "target_id": "influenza_antivirals",
+            "target_type": "treatment"
+          },
+          {
+            "assertion": "inc_influenza",
+            "disease": "influenza",
+            "endpoint": "first_symptoms",
+            "high": 96,
+            "kind": "reported_range",
+            "low": 24,
+            "sources": [
+              {
+                "id": "s33",
+                "locator": "Symptoms",
+                "title": "Influenza (seasonal)",
+                "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-%28seasonal%29"
+              }
+            ]
+          },
+          {
+            "assertion_id": "none",
+            "attributes": {},
+            "predicate": "member_of/2",
+            "record_key": "membership(influenza,respiratory)",
+            "relation": "member_of",
+            "source_id": "influenza",
+            "source_type": "disease",
+            "sources": [],
+            "status": "structural",
+            "target_id": "respiratory",
+            "target_type": "disease_group"
+          }
+        ]
+      }
+    ],
+    "property": [
+      {
+        "id": "causedBy",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#causedBy",
+        "label": "causedBy",
+        "domain": [
+          "ontology.Disease"
+        ],
+        "range": [
+          "ontology.Pathogen"
+        ],
+        "inverse": "causes"
+      }
+    ],
+    "classes": [
+      {
+        "id": "ChronicCondition",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#ChronicCondition",
+        "label": "ChronicCondition",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "Contraindication",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#Contraindication",
+        "label": "Contraindication",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "Disease",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#Disease",
+        "label": "Disease",
+        "parents_and_restrictions": [
+          "ontology.Entity",
+          "ontology.hasStage.only(ontology.DiseaseStage)",
+          "ontology.causedBy.only(ontology.Pathogen)"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "DiseaseGroup",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#DiseaseGroup",
+        "label": "DiseaseGroup",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "DiseaseStage",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#DiseaseStage",
+        "label": "DiseaseStage",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "Entity",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#Entity",
+        "label": "Entity",
+        "parents_and_restrictions": [
+          "owl.Thing"
+        ],
+        "disjoint_with": []
+      },
+      {
+        "id": "Examination",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#Examination",
+        "label": "Examination",
+        "parents_and_restrictions": [
+          "ontology.Entity",
+          "ontology.hasTestResult.only(ontology.TestResult)"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "LaboratoryTest",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#LaboratoryTest",
+        "label": "LaboratoryTest",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "Pathogen",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#Pathogen",
+        "label": "Pathogen",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "Patient",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#Patient",
+        "label": "Patient",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "Symptom",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#Symptom",
+        "label": "Symptom",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "SymptomObservation",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "SymptomObservation",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#SymptomObservation",
+        "label": "SymptomObservation",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "TestResult",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "TestResult",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#TestResult",
+        "label": "TestResult",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "Treatment"
+        ]
+      },
+      {
+        "id": "Treatment",
+        "iri": "https://example.org/infectious-disease-expert-system/ontology#Treatment",
+        "label": "Treatment",
+        "parents_and_restrictions": [
+          "ontology.Entity"
+        ],
+        "disjoint_with": [
+          "ChronicCondition",
+          "Contraindication",
+          "Disease",
+          "DiseaseGroup",
+          "DiseaseStage",
+          "Examination",
+          "LaboratoryTest",
+          "Pathogen",
+          "Patient",
+          "Symptom",
+          "SymptomObservation",
+          "TestResult"
+        ]
+      }
+    ]
+  },
+  "external_imports": 0,
+  "export": {
+    "network_nodes": 114,
+    "network_assertions": 194,
+    "stages": 5,
+    "incubation": 15
+  }
+}

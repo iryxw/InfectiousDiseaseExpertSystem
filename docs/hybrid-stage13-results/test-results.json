@@ -1,0 +1,21 @@
+{
+  "protected_sha256": {
+    "AGENTS.md": "e9d98ce6e9721d80ac1bb3c00221a40d4bcc5d6e233aaf5c27ffa23b9777daf9",
+    "Kursovoy_otchet.docx": "db1cb47f8386ff3ed3aec2619fb47b4e94cc63b8954f403ff6abbca316ae9bb8"
+  },
+  "protected_unchanged": true,
+  "knowledge_sha256": "741183710af99406afc7f947d80c185953e5b75b16faab8d5ca4ed903ab2c370",
+  "knowledge_unchanged": true,
+  "models_unchanged_since_stage12": true,
+  "python_parent_external_network_blocked": true,
+  "tests": {
+    "pytest": {
+      "exit_code": 0,
+      "log": "pytest.log"
+    },
+    "plunit": {
+      "exit_code": 0,
+      "log": "plunit.log"
+    }
+  }
+}

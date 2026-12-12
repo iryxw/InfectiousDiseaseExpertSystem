@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Экспертная система{% endblock %} · Инфекционные заболевания</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('pages.index') }}"><span class="brand-mark" aria-hidden="true">Э</span><span>Экспертная система<small>Инфекционные заболевания</small></span></a>
+    <p class="nav-label">Рабочее пространство</p>
+    <nav aria-label="Основная навигация">
+      {% for item in sections %}
+      <a href="{{ url_for('pages.' + item[0]) }}" {% if request.endpoint == 'pages.' + item[0] %}class="active" aria-current="page"{% endif %}><span class="nav-number" aria-hidden="true">{{ item[3] }}</span>{{ item[2] }}</a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-note"><span class="dot" aria-hidden="true"></span> Экспертная система<small>Вариант № 1 · Локальная версия</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Инфекционные заболевания / Рабочее пространство</span><span class="badge">Локальная система · Этап 14</span></header>
+    <main id="content" tabindex="-1">{% block content %}{% endblock %}</main>
+    <footer>Система поддержки принятия решений.</footer>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

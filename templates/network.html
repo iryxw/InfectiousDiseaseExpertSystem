@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Семантическая сеть{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/network.css') }}">{% endblock %}
+{% block content %}
+<div class="eyebrow">СТРУКТУРА ЗНАНИЙ</div>
+<h1>Семантическая сеть</h1>
+<p class="lead">Объекты предметной области, подтверждённые связи и их источники</p>
+<div id="network-error" role="alert" hidden></div>
+<div id="network-app" aria-busy="true">
+  <section class="panel network-controls">
+    <form id="network-search" class="network-search"><label for="network-query">Найти объект</label><div class="network-inline"><input id="network-query" maxlength="200" placeholder="Название или ID: грипп, кашель…"><button type="submit">Найти</button><button type="button" class="secondary" id="network-all">Вся сеть</button></div></form>
+    <div id="network-search-results" aria-live="polite"></div>
+    <details id="network-filter-panel"><summary>Фильтры типов объектов и связей</summary><div class="network-filter-grid"><fieldset><legend>Объекты</legend><div id="network-types"></div></fieldset><fieldset><legend>Связи</legend><div id="network-relations"></div></fieldset></div><div class="network-inline"><button type="button" id="network-apply">Применить фильтры</button><button type="button" id="network-reset" class="secondary">Все типы</button></div></details>
+    <details><summary>Пациент и обследование</summary><p class="muted">По умолчанию сеть не содержит пациентов. Выберите карточку или одно обследование: отрицательные и неизвестные наблюдения сохраняют свои состояния, гипотезы не превращаются в диагнозы.</p><div class="form-grid"><div><label for="network-patient">Пациент</label><select id="network-patient"><option value="">Без пациента</option></select></div><div><label for="network-encounter">Срез данных</label><select id="network-encounter" disabled><option value="">Текущая карточка — только анамнез</option></select></div></div><p id="network-context" class="muted"></p></details>
+    <details><summary>Найти путь между объектами</summary><form id="network-path"><div class="form-grid"><div><label for="network-path-from">Откуда: выберите объект по названию</label><input id="network-path-from" list="network-options" required placeholder="disease:influenza"></div><div><label for="network-path-to">Куда: выберите объект по названию</label><input id="network-path-to" list="network-options" required placeholder="pathogen:sars_cov_2"></div><div><label for="network-direction">Направление пути</label><select id="network-direction"><option value="both">Без учёта направления связей</option><option value="out">Только по направлению стрелок</option></select></div><button type="submit">Найти путь</button></div><datalist id="network-options"></datalist></form><p id="network-path-result" role="status"></p></details>
+  </section>
+  <div class="network-summary"><p id="network-stats" role="status">Загрузка сети…</p><div class="network-inline"><label class="network-check"><input type="checkbox" id="network-labels" checked> Подписи узлов</label><label class="network-check"><input type="checkbox" id="network-edge-labels"> Типы связей на графе</label></div></div>
+  <div class="network-workspace">
+    <section class="network-canvas" aria-label="Визуализация графа"><div class="network-canvas-toolbar"><span id="network-view-title">Окрестность заболевания</span><div class="network-inline"><button type="button" id="network-zoom-in" class="secondary" aria-label="Увеличить граф">+</button><button type="button" id="network-zoom-out" class="secondary" aria-label="Уменьшить граф">−</button><button type="button" id="network-fit" class="secondary">Вписать</button></div></div><svg id="network-svg" role="img" aria-label="Интерактивная семантическая сеть" tabindex="0"><title>Сеть знаний. Выберите узел для просмотра информации.</title></svg><p id="network-empty" hidden>Нет объектов с выбранными фильтрами.</p><p class="network-hint">Колесо мыши — масштаб · фон — перемещение · узел — выбор и перетаскивание · Enter — открыть выбранный объект</p></section>
+    <aside id="network-detail" class="panel network-detail" aria-label="Информация об объекте" aria-live="polite"><h2>Выберите объект</h2><p class="muted">Нажмите на узел или найдите объект по названию. Здесь появятся его связи, контекст и источники.</p></aside>
+  </div>
+  <div id="network-legend" class="network-legend" aria-label="Легенда типов объектов"></div>
+  <details class="panel"><summary>Ограничения и происхождение данных</summary><div id="network-notes"></div></details>
+</div>
+<noscript><div class="warning">Для интерактивной сети включите JavaScript.</div></noscript>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/network.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,12 @@
+flowchart LR
+  K["Prolog facts and medical assertion sources"] --> L["Logical rules / inference"]
+  K --> F["Frame values / inheritance"]
+  K --> P["Production schemas access verified facts"]
+  K --> N["Read-only semantic network projection"]
+  K --> O["Explicit OWL projection with axiom evidence"]
+  K --> G["Synthetic generator plus documented artificial assumptions"]
+  G --> DS["Separate JSONL, family split"]
+  DS --> M["ML pipelines and synthetic evaluation"]
+  S["SQLite synthetic encounters and frozen results"] --> E["Explanation of stored evidence"]
+  S -.->|explicit selected snapshot| N
+  L --> S

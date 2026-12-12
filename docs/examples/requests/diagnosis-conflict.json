@@ -1,0 +1,12 @@
+{
+  "observations": [
+    {
+      "symptom_id": "cough",
+      "state": "present"
+    },
+    {
+      "symptom_id": "cough",
+      "state": "absent"
+    }
+  ]
+}

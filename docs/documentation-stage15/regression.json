@@ -1,0 +1,10 @@
+{
+  "pytest": {
+    "exit_code": 0,
+    "log": "pytest.log"
+  },
+  "plunit": {
+    "exit_code": 0,
+    "log": "plunit.log"
+  }
+}

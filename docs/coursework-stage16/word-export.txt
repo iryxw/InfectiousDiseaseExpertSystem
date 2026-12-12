@@ -1,0 +1,6 @@
+﻿Starting Word export
+Document opened
+TOC updated
+Repaginated
+DOCX saved
+Export completed

@@ -1,0 +1,15 @@
+{
+  "revision": 1,
+  "observations": [
+    {
+      "symptom_id": "cough",
+      "state": "present",
+      "severity": "moderate",
+      "duration_hours": 72
+    },
+    {
+      "symptom_id": "fever",
+      "state": "present"
+    }
+  ]
+}

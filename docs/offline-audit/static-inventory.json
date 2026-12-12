@@ -1,0 +1,76 @@
+{
+  "files": {
+    "html": [
+      "templates/base.html",
+      "templates/network.html",
+      "templates/section.html",
+      "templates/workspace.html"
+    ],
+    "css": [
+      "static/css/explanations.css",
+      "static/css/network.css",
+      "static/css/style.css"
+    ],
+    "javascript": [
+      "static/js/explanations.js",
+      "static/js/network.js",
+      "static/js/ui.js"
+    ],
+    "runtime_python": [
+      "api.py",
+      "app.py",
+      "config.py",
+      "database/__init__.py",
+      "database/repository.py",
+      "models/__init__.py",
+      "models/diagnosis.py",
+      "models/records.py",
+      "models/results.py",
+      "network_api.py",
+      "services/__init__.py",
+      "services/diagnosis.py",
+      "services/explanation.py",
+      "services/prolog.py",
+      "services/records.py",
+      "services/semantic_network.py",
+      "web.py"
+    ],
+    "prolog": [
+      "knowledge/api_bridge.pl",
+      "knowledge/facts.pl",
+      "knowledge/frames.pl",
+      "knowledge/inference.pl",
+      "knowledge/inference_context.pl",
+      "knowledge/rules.pl",
+      "knowledge/semantic_network.pl"
+    ]
+  },
+  "literal_external_html_js_resources": [],
+  "external_css_resources": [],
+  "fetch_calls": [
+    {
+      "file": "static/js/network.js",
+      "line": 26,
+      "literal_prefix": "/api/"
+    },
+    {
+      "file": "static/js/ui.js",
+      "line": 32,
+      "literal_prefix": "/api"
+    }
+  ],
+  "runtime_http_client_imports": [],
+  "prolog_outbound_call_candidates": [],
+  "source_hyperlinks": {
+    "count": 48,
+    "domains": {
+      "www.cdc.gov": 43,
+      "www.who.int": 2,
+      "cr.minzdrav.gov.ru": 1,
+      "grls.rosminzdrav.ru": 1,
+      "dailymed.nlm.nih.gov": 1
+    }
+  },
+  "project_ontology_files": [],
+  "note": "Static scan plus manual review; dynamic source hyperlinks are not resource downloads. No claim of whole-system packet capture."
+}

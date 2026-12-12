@@ -1,0 +1,11 @@
+{
+  "database_parent_is_file": {
+    "unhandled_exception_type": "FileExistsError"
+  },
+  "untrusted_host": {
+    "status": 200
+  },
+  "incomplete_ml_report": {
+    "unhandled_exception_type": "UndefinedError"
+  }
+}

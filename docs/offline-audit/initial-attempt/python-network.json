@@ -1,0 +1,18 @@
+{
+  "blocked_events": [
+    {
+      "pid": 18624,
+      "event": "socket.connect",
+      "host": "198.51.100.1"
+    },
+    {
+      "pid": 18624,
+      "event": "socket.getaddrinfo",
+      "host": "offline-audit.example.invalid"
+    }
+  ],
+  "expected_negative_controls": [
+    "198.51.100.1",
+    "offline-audit.example.invalid"
+  ]
+}

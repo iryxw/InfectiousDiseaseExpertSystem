@@ -1,0 +1,24 @@
+classDiagram
+  Thing <|-- Entity
+  Entity <|-- Patient
+  Entity <|-- Symptom
+  Entity <|-- SymptomObservation
+  Entity <|-- Disease
+  Entity <|-- DiseaseGroup
+  Entity <|-- Pathogen
+  Entity <|-- LaboratoryTest
+  Entity <|-- TestResult
+  Entity <|-- Treatment
+  Entity <|-- Contraindication
+  Entity <|-- ChronicCondition
+  Entity <|-- DiseaseStage
+  Entity <|-- Examination
+  Disease --> Pathogen : causedBy / causes
+  Disease --> DiseaseGroup : belongsToGroup / hasMember
+  Disease --> LaboratoryTest : detectedBy / investigates
+  Disease --> DiseaseStage : hasStage / isStageOf
+  Disease --> Treatment : hasTreatment
+  Treatment --> Contraindication : hasContraindication
+  Examination --> TestResult : hasTestResult
+  Patient --> ChronicCondition : hasChronicCondition
+  note for Entity "13 immediate subclasses are pairwise disjoint; no required symptom counts."

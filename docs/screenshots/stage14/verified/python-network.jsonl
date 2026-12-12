@@ -1,0 +1,2 @@
+{"pid": 19472, "event": "socket.getaddrinfo", "host": "198.51.100.1"}
+{"pid": 19472, "event": "socket.getaddrinfo", "host": "stage14.example.invalid"}

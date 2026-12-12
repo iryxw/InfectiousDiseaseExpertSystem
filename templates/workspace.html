@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ section[2] }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/explanations.css') }}">{% endblock %}
+{% block content %}
+<div class="eyebrow">ИНФЕКЦИОННЫЕ ЗАБОЛЕВАНИЯ</div>
+<h1>{{ section[2] }}</h1>
+<p class="lead">{{ {'patients':'Карточки пациентов и история наблюдений', 'diagnosis':'От наблюдений к объяснимым диагностическим гипотезам', 'history':'Черновики и сохранённые результаты обследований', 'diseases':'Проверенные сведения из единой базы знаний', 'knowledge':'Факты, логические правила и состав базы знаний'}[section[0]] }}</p>
+<div id="message" role="alert" hidden></div>
+<div id="app" data-section="{{ section[0] }}" aria-live="polite" aria-busy="true"><div class="panel muted">Загрузка данных…</div></div>
+<noscript><div class="warning">Для работы интерфейса включите JavaScript.</div></noscript>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div><button type="button" class="secondary" id="close-modal">Закрыть</button></dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/explanations.js') }}" defer></script><script src="{{ url_for('static', filename='js/ui.js') }}" defer></script>{% endblock %}

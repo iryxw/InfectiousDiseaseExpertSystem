@@ -1,0 +1,20 @@
+{
+  "local_requests": 705,
+  "automatic_external": [],
+  "negative_control_blocked": [
+    {
+      "url": "http://198.51.100.1/stage14-negative-control",
+      "type": "document"
+    }
+  ],
+  "chromium_arguments": [
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--no-first-run",
+    "--disable-quic",
+    "--proxy-server=http://127.0.0.1:62845",
+    "--proxy-bypass-list=127.0.0.1;localhost;[::1]",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1, EXCLUDE [::1]"
+  ]
+}

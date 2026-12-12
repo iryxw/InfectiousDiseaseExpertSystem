@@ -1,0 +1,34 @@
+{
+  "guard_active": true,
+  "negative_controls_blocked": [
+    "external_tcp",
+    "external_dns"
+  ],
+  "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\Языки инженерии знаний\\.venv\\Scripts\\python.exe",
+  "packages": {
+    "Flask": "3.1.3",
+    "pyswip": "0.3.3",
+    "owlready2": "0.51",
+    "networkx": "3.7",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0",
+    "playwright": "1.65.3"
+  },
+  "sqlite": "3.49.1",
+  "sqlite_file_roundtrip": "passed",
+  "prolog_query": "passed",
+  "swipl": "SWI-Prolog version 11.0.2 for x64-win64",
+  "owl_local_save_load": "passed",
+  "owl_external_imports": 0,
+  "reasoner": {
+    "status": "passed",
+    "engine": "bundled HermiT, local Java, synthetic fixture without imports"
+  },
+  "java": "java version \"1.8.0_503\"\nJava(TM) SE Runtime Environment (build 1.8.0_503-b01)\nJava HotSpot(TM) 64-Bit Server VM (build 25.503-b01, mixed mode)",
+  "networkx": "passed",
+  "sklearn_synthetic_smoke": "passed",
+  "matplotlib_local_png": "passed",
+  "pip_check": "No broken requirements found."
+}

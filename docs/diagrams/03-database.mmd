@@ -1,0 +1,63 @@
+erDiagram
+    patients ||--o{ patient_conditions : contains
+    patients o|--o{ encounters : nullable_current_link
+    encounters ||--o{ symptom_observations : contains
+    encounters ||--o{ lab_results : contains
+    encounters ||--o| diagnosis_results : completed_result
+    diagnosis_results {
+        text encounter_id PK,FK
+        text input_snapshot_json
+        text result_json
+        text algorithm_version
+        text knowledge_version
+        text knowledge_sha256
+        text created_at
+    }
+    encounters {
+        text id PK
+        text patient_id FK
+        text status
+        text observed_at
+        text patient_snapshot_json
+        text context_json
+        text asked_json
+        integer revision
+        text created_at
+        text updated_at
+        text completed_at
+    }
+    lab_results {
+        text encounter_id PK,FK
+        integer position PK
+        text test_id
+        text analyte_id
+        text specimen
+        text workflow
+        text value_json
+        text quality
+        text timing_json
+    }
+    patient_conditions {
+        text patient_id PK,FK
+        text condition_id PK
+        text state
+    }
+    patients {
+        text id PK
+        text full_name
+        integer age_months
+        text sex
+        integer is_synthetic
+        text conditions_completeness
+        integer revision
+        text created_at
+        text updated_at
+    }
+    symptom_observations {
+        text encounter_id PK,FK
+        integer position PK
+        text symptom_id
+        text state
+        text severity
+        text duration_json
+    }
